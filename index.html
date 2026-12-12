@@ -56,16 +56,60 @@ document.getElementById('year').textContent=new Date().getFullYear();
 const menuBtn=document.getElementById('menuBtn'),navLinks=document.getElementById('navLinks');
 menuBtn.addEventListener('click',()=>navLinks.classList.toggle('open'));
 navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
-document.getElementById('interestForm').addEventListener('submit',e=>{
+// Configuración de Supabase: reemplaza SUPABASE_ANON_KEY por tu clave publicable/anon.
+const SUPABASE_URL = 'https://muhiyksglvwdeiqbxivc.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_LASpiAqBBZExk6elegnXFw_2cz3GuBE';
+
+document.getElementById('interestForm').addEventListener('submit', async e=>{
  e.preventDefault();
  const f=e.currentTarget;
  if(!f.reportValidity())return;
- const data=Object.fromEntries(new FormData(f).entries());
- const blob=new Blob([JSON.stringify({fecha:new Date().toISOString(),...data},null,2)],{type:'application/json'});
- const url=URL.createObjectURL(blob),a=document.createElement('a');
- a.href=url;a.download='interes-latam-esports.json';a.click();URL.revokeObjectURL(url);
- document.getElementById('formMsg').textContent='Se preparó un archivo con tus respuestas en este dispositivo. No se ha enviado a LATAM ESPORTS.';
- f.reset();
+
+ const msg=document.getElementById('formMsg');
+ const submitBtn=f.querySelector('button[type="submit"]');
+ const data={
+   gamer_name: f.elements.name.value.trim(),
+   email: f.elements.email.value.trim(),
+   country: f.elements.country.value,
+   game: f.elements.game.value.trim() || null,
+   participation_role: f.elements.role.value
+ };
+
+ if(SUPABASE_ANON_KEY === 'sb_publishable_LASpiAqBBZExk6elegnXFw_2cz3GuBE'){
+   msg.textContent='Falta configurar la clave publicable de Supabase en el código.';
+   return;
+ }
+
+ submitBtn.disabled=true;
+ submitBtn.textContent='Enviando...';
+ msg.textContent='';
+
+ try{
+   const response=await fetch(`${SUPABASE_URL}/rest/v1/community_interest`,{
+     method:'POST',
+     headers:{
+       'Content-Type':'application/json',
+       'apikey':SUPABASE_ANON_KEY,
+       'Authorization':`Bearer ${SUPABASE_ANON_KEY}`,
+       'Prefer':'return=minimal'
+     },
+     body:JSON.stringify(data)
+   });
+
+   if(!response.ok){
+     const detail=await response.text();
+     console.error('Supabase insert error:',response.status,detail);
+     throw new Error('No se pudo guardar el registro. Revisa la configuración de Supabase.');
+   }
+
+   msg.textContent='¡Listo! Tu interés fue enviado correctamente a LATAM ESPORTS.';
+   f.reset();
+ }catch(error){
+   msg.textContent=error.message || 'Ocurrió un error de conexión. Intenta nuevamente.';
+ }finally{
+   submitBtn.disabled=false;
+   submitBtn.textContent='Enviar mi registro';
+ }
 });
 </script>
 </body></html>
