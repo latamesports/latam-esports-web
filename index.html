@@ -42,9 +42,9 @@
 <label for="country">País *</label><select id="country" name="country" required><option value="">Selecciona tu país</option><option>Colombia</option><option>México</option><option>Argentina</option><option>Chile</option><option>Perú</option><option>Ecuador</option><option>Venezuela</option><option>Bolivia</option><option>Paraguay</option><option>Uruguay</option><option>Otro país</option></select>
 <label for="game">Juego de interés</label><input id="game" name="game" maxlength="60" placeholder="Ej. Blood Strike">
 <label for="role">¿Cómo participarías?</label><select id="role" name="role"><option>Jugador</option><option>Capitán de equipo</option><option>Equipo / escuadra</option><option>Árbitro o colaborador</option><option>Seguidor de la comunidad</option></select>
-<label style="display:flex;gap:9px;align-items:flex-start"><input style="width:auto;margin-top:4px" type="checkbox" required> Confirmo que leí el aviso de privacidad y autorizo el uso de estos datos únicamente para responder a mi interés en LATAM ESPORTS.</label>
-<button class="btn" type="submit">Preparar mi registro</button><div id="formMsg" class="formmsg" role="status"></div>
-</form><div class="notice">Prototipo: los datos se procesan en este dispositivo y no se envían a LATAM ESPORTS. No introduzcas información sensible. La recepción real requiere conectar un servicio seguro y publicar una política de privacidad completa.</div></div>
+<label style="display:flex;gap:9px;align-items:flex-start"><input style="width:auto;margin-top:4px" type="checkbox" name="consent" required> Autorizo a LATAM ESPORTS a utilizar estos datos para responder a mi manifestación de interés y comunicarme novedades relacionadas con la comunidad.</label>
+<button class="btn" type="submit">Enviar mi registro</button><div id="formMsg" class="formmsg" role="status" aria-live="polite"></div>
+</form><div class="notice">Al enviar este formulario, tus datos se guardan en la base de datos de LATAM ESPORTS mediante Supabase y se utilizarán para gestionar tu interés en la comunidad. No envíes contraseñas ni información sensible. Antes de abrir el formulario al público, publica y enlaza la política de tratamiento de datos personales de la organización.</div></div>
 <div class="card"><div class="ico">🏆</div><h3>¿Qué significa registrarte aquí?</h3><p>Nos estás comunicando tu interés en conocer futuras actividades. No reservas cupo, no formas parte de un equipo inscrito y no se genera una obligación para ninguna parte.</p><br><div class="ico">🛡️</div><h3>Participación responsable</h3><p>Cuando exista una competición abierta, publicaremos sus reglas, requisitos de edad, tratamiento de datos, fechas y condiciones de participación antes de aceptar inscripciones.</p><br><div class="ico">🌎</div><h3>Una comunidad latinoamericana</h3><p>Queremos conectar jugadores y equipos de distintos países con reglas claras, juego limpio y transparencia.</p></div></div>
 </div></section>
 <section class="about" id="nosotros"><div class="wrap"><div class="section-head"><div class="eyebrow">Quiénes somos</div><h2>Una organización con visión latinoamericana</h2><p>LATAM ESPORTS es un proyecto independiente nacido en Colombia, enfocado en desarrollar y gestionar iniciativas competitivas de esports.</p></div><div class="cards"><article class="card"><div class="ico">🎯</div><h3>Misión</h3><p>Crear oportunidades competitivas accesibles y conectar jugadores, equipos y comunidades mediante eventos organizados con transparencia.</p></article><article class="card"><div class="ico">🌐</div><h3>Visión</h3><p>Construir una organización reconocida en Latinoamérica por la calidad de sus competiciones y el respeto a sus comunidades.</p></article><article class="card"><div class="ico">⚖️</div><h3>Principios</h3><p>Juego limpio, inclusión, transparencia, respeto a las reglas de cada videojuego y responsabilidad con los participantes.</p></article></div></div></section>
@@ -56,60 +56,66 @@ document.getElementById('year').textContent=new Date().getFullYear();
 const menuBtn=document.getElementById('menuBtn'),navLinks=document.getElementById('navLinks');
 menuBtn.addEventListener('click',()=>navLinks.classList.toggle('open'));
 navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
-// Configuración de Supabase: reemplaza SUPABASE_ANON_KEY por tu clave publicable/anon.
+// Configuración de Supabase. La clave publishable es apta para uso en el navegador;
+// los permisos reales los controla RLS en la base de datos.
 const SUPABASE_URL = 'https://muhiyksglvwdeiqbxivc.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_LASpiAqBBZExk6elegnXFw_2cz3GuBE';
 
-document.getElementById('interestForm').addEventListener('submit', async e=>{
- e.preventDefault();
- const f=e.currentTarget;
- if(!f.reportValidity())return;
+document.getElementById('interestForm').addEventListener('submit', async e => {
+  e.preventDefault();
 
- const msg=document.getElementById('formMsg');
- const submitBtn=f.querySelector('button[type="submit"]');
- const data={
-   gamer_name: f.elements.name.value.trim(),
-   email: f.elements.email.value.trim(),
-   country: f.elements.country.value,
-   game: f.elements.game.value.trim() || null,
-   participation_role: f.elements.role.value
- };
+  const form = e.currentTarget;
+  if (!form.reportValidity()) return;
 
- if(SUPABASE_ANON_KEY === 'sb_publishable_LASpiAqBBZExk6elegnXFw_2cz3GuBE'){
-   msg.textContent='Falta configurar la clave publicable de Supabase en el código.';
-   return;
- }
+  const message = document.getElementById('formMsg');
+  const submitButton = form.querySelector('button[type="submit"]');
 
- submitBtn.disabled=true;
- submitBtn.textContent='Enviando...';
- msg.textContent='';
+  const data = {
+    gamer_name: form.elements.name.value.trim(),
+    email: form.elements.email.value.trim(),
+    country: form.elements.country.value,
+    game: form.elements.game.value.trim() || null,
+    participation_role: form.elements.role.value
+  };
 
- try{
-   const response=await fetch(`${SUPABASE_URL}/rest/v1/community_interest`,{
-     method:'POST',
-     headers:{
-       'Content-Type':'application/json',
-       'apikey':SUPABASE_ANON_KEY,
-       'Authorization':`Bearer ${SUPABASE_ANON_KEY}`,
-       'Prefer':'return=minimal'
-     },
-     body:JSON.stringify(data)
-   });
+  if (!data.gamer_name || !data.email || !data.country) {
+    message.textContent = 'Completa los campos obligatorios.';
+    return;
+  }
 
-   if(!response.ok){
-     const detail=await response.text();
-     console.error('Supabase insert error:',response.status,detail);
-     throw new Error('No se pudo guardar el registro. Revisa la configuración de Supabase.');
-   }
+  submitButton.disabled = true;
+  submitButton.textContent = 'Enviando...';
+  message.textContent = '';
+  message.style.color = 'var(--muted)';
 
-   msg.textContent='¡Listo! Tu interés fue enviado correctamente a LATAM ESPORTS.';
-   f.reset();
- }catch(error){
-   msg.textContent=error.message || 'Ocurrió un error de conexión. Intenta nuevamente.';
- }finally{
-   submitBtn.disabled=false;
-   submitBtn.textContent='Enviar mi registro';
- }
+  try {
+    const response = await fetch(`${SUPABASE_URL}/rest/v1/community_interest`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'apikey': SUPABASE_ANON_KEY,
+        'Prefer': 'return=minimal'
+      },
+      body: JSON.stringify(data)
+    });
+
+    if (!response.ok) {
+      const detail = await response.text();
+      console.error('Error de Supabase:', response.status, detail);
+      throw new Error('No se pudo guardar tu registro. Intenta nuevamente más tarde.');
+    }
+
+    message.textContent = '¡Listo! Tu interés fue enviado correctamente a LATAM ESPORTS.';
+    message.style.color = 'var(--green)';
+    form.reset();
+  } catch (error) {
+    console.error(error);
+    message.textContent = error.message || 'Ocurrió un error de conexión. Intenta nuevamente.';
+    message.style.color = '#ff9b9b';
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = 'Enviar mi registro';
+  }
 });
 </script>
 </body></html>
