@@ -39,3 +39,6 @@
 .main-nav a{padding:12px 14px;border-radius:8px;white-space:normal}
 .main-nav a:hover,.main-nav a:focus-visible{background:#00d5ff12;color:var(--cyan)}
 @media(max-width:850px){.header-inner{flex-wrap:nowrap;padding:12px 0}.main-nav{left:auto;right:0}}
+
+/* Logo: el emblema LE lleva al registro y el nombre a Inicio */
+.brand-mark{flex-shrink:0}.brand-name{display:flex;align-items:center;font-weight:900;letter-spacing:.08em}
