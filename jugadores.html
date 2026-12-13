@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071225"><meta name="description" content="Registro e inicio de sesión para jugadores de LATAM ESPORTS.">
+<title>Jugadores | LATAM ESPORTS</title><link rel="stylesheet" href="styles.css">
+</head><body><header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">LE</span><span>LATAM <strong>ESPORTS</strong></span></a>
+    <nav class="main-nav">
+      <a href="index.html">Inicio</a><a href="torneos.html">Torneos</a>
+      <a href="jugadores.html">Jugadores</a><a href="equipos.html">Equipos</a>
+      <a href="comunidad.html">Comunidad</a><a href="nosotros.html">Nosotros</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+  </div>
+</header><main class="container page-content"><section class="auth-panel card">
+<h1>Jugadores</h1><p>Regístrate o inicia sesión para comenzar a crear tu perfil competitivo en LATAM ESPORTS.</p>
+<div class="auth-grid">
+<form id="signup-form"><h2>Crear cuenta</h2><label>Correo electrónico<input type="email" id="signup-email" required autocomplete="email"></label><label>Contraseña<input type="password" id="signup-password" required minlength="6" autocomplete="new-password"></label><button class="btn" type="submit">Registrarme</button></form>
+<form id="login-form"><h2>Iniciar sesión</h2><label>Correo electrónico<input type="email" id="login-email" required autocomplete="email"></label><label>Contraseña<input type="password" id="login-password" required autocomplete="current-password"></label><button class="btn" type="submit">Entrar</button></form>
+</div><div id="auth-status" role="status"></div><div id="account-box" hidden><h2>Sesión activa</h2><p id="account-email"></p><button class="btn btn-secondary" id="logout-btn">Cerrar sesión</button></div>
+<p class="small-note">Al registrarte, usa un correo al que tengas acceso. La creación de cuenta todavía no equivale a inscripción en torneos.</p></section></main>
+<footer class="site-footer"><div class="container"><p>LATAM ESPORTS · Organización independiente nacida en Colombia.</p><p>EL TALENTO NO TIENE FRONTERAS. No representa afiliación oficial con publishers o desarrolladores de videojuegos.</p></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://muhiyksglvwdeiqbxivc.supabase.co";
+// La clave publishable del proyecto debe agregarse aquí para activar Auth en esta página.
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_LASpiAqBBZExk6elegnXFw_2cz3GuBE";
+const statusBox = document.getElementById("auth-status");
+if (SUPABASE_PUBLISHABLE_KEY.startsWith("ey") || SUPABASE_PUBLISHABLE_KEY.length > 30) {
+  const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+  document.getElementById("signup-form").addEventListener("submit", async e => {
+    e.preventDefault(); statusBox.textContent = "Creando cuenta…";
+    const {data,error}=await client.auth.signUp({email:document.getElementById("signup-email").value,password:document.getElementById("signup-password").value});
+    statusBox.textContent=error?error.message:"Registro enviado. Revisa tu correo si Supabase solicita confirmación.";
+    if(data.user) refreshSession();
+  });
+  document.getElementById("login-form").addEventListener("submit", async e => {
+    e.preventDefault(); statusBox.textContent = "Ingresando…";
+    const {error}=await client.auth.signInWithPassword({email:document.getElementById("login-email").value,password:document.getElementById("login-password").value});
+    statusBox.textContent=error?error.message:"Sesión iniciada."; refreshSession();
+  });
+  document.getElementById("logout-btn").addEventListener("click", async()=>{await client.auth.signOut();refreshSession();});
+  async function refreshSession(){const {data}=await client.auth.getSession();const session=data.session;document.getElementById("account-box").hidden=!session;document.getElementById("account-email").textContent=session?session.user.email:""; }
+  refreshSession();
+} else {
+  statusBox.textContent="Falta colocar la clave publishable de Supabase en el archivo jugadores.html para activar el registro y el inicio de sesión.";
+}
+</script></body></html>

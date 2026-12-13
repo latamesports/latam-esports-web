@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071225"><meta name="description" content="Únete a la comunidad de LATAM ESPORTS.">
+<title>Comunidad | LATAM ESPORTS</title><link rel="stylesheet" href="styles.css">
+</head><body><header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">LE</span><span>LATAM <strong>ESPORTS</strong></span></a>
+    <nav class="main-nav">
+      <a href="index.html">Inicio</a><a href="torneos.html">Torneos</a>
+      <a href="jugadores.html">Jugadores</a><a href="equipos.html">Equipos</a>
+      <a href="comunidad.html">Comunidad</a><a href="nosotros.html">Nosotros</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+  </div>
+</header><main class="container page-content"><div class="wrap"><div class="section-head"><div class="eyebrow">Comunidad LE</div><h2>Conecta con LATAM ESPORTS</h2><p>Déjanos saber que te interesa participar en futuras actividades. Este formulario es únicamente una manifestación de interés, no una inscripción a un torneo.</p></div>
+<div class="two"><div class="formbox"><h3>Registro de interés</h3><form id="interestForm">
+<label for="name">Nombre o apodo *</label><input id="name" name="name" maxlength="50" required placeholder="Tu nombre gamer">
+<label for="email">Correo electrónico *</label><input id="email" name="email" type="email" maxlength="100" required placeholder="tucorreo@ejemplo.com">
+<label for="country">País *</label><select id="country" name="country" required><option value="">Selecciona tu país</option><option>Colombia</option><option>México</option><option>Argentina</option><option>Chile</option><option>Perú</option><option>Ecuador</option><option>Venezuela</option><option>Bolivia</option><option>Paraguay</option><option>Uruguay</option><option>Otro país</option></select>
+<label for="game">Juego de interés</label><input id="game" name="game" maxlength="60" placeholder="Ej. Blood Strike">
+<label for="role">¿Cómo participarías?</label><select id="role" name="role"><option>Jugador</option><option>Capitán de equipo</option><option>Equipo / escuadra</option><option>Árbitro o colaborador</option><option>Seguidor de la comunidad</option></select>
+<label style="display:flex;gap:9px;align-items:flex-start"><input style="width:auto;margin-top:4px" type="checkbox" name="consent" required> Autorizo a LATAM ESPORTS a utilizar estos datos para responder a mi manifestación de interés y comunicarme novedades relacionadas con la comunidad.</label>
+<button class="btn" type="submit">Enviar mi registro</button><div id="formMsg" class="formmsg" role="status" aria-live="polite"></div>
+</form><div class="notice">Al enviar este formulario, tus datos se guardan en la base de datos de LATAM ESPORTS mediante Supabase y se utilizarán para gestionar tu interés en la comunidad. No envíes contraseñas ni información sensible. Antes de abrir el formulario al público, publica y enlaza la política de tratamiento de datos personales de la organización.</div></div>
+<div class="card"><div class="ico">🏆</div><h3>¿Qué significa registrarte aquí?</h3><p>Nos estás comunicando tu interés en conocer futuras actividades. No reservas cupo, no formas parte de un equipo inscrito y no se genera una obligación para ninguna parte.</p><br><div class="ico">🛡️</div><h3>Participación responsable</h3><p>Cuando exista una competición abierta, publicaremos sus reglas, requisitos de edad, tratamiento de datos, fechas y condiciones de participación antes de aceptar inscripciones.</p><br><div class="ico">🌎</div><h3>Una comunidad latinoamericana</h3><p>Queremos conectar jugadores y equipos de distintos países con reglas claras, juego limpio y transparencia.</p></div></div>
+</div></main>
+<footer class="site-footer"><div class="container"><p>LATAM ESPORTS · Organización independiente nacida en Colombia.</p><p>EL TALENTO NO TIENE FRONTERAS. No representa afiliación oficial con publishers o desarrolladores de videojuegos.</p></div></footer>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+const menuBtn=document.getElementById('menuBtn'),navLinks=document.getElementById('navLinks');
+menuBtn.addEventListener('click',()=>navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+// Configuración de Supabase. La clave publishable es apta para uso en el navegador;
+// los permisos reales los controla RLS en la base de datos.
+const SUPABASE_URL = 'https://muhiyksglvwdeiqbxivc.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_LASpiAqBBZExk6elegnXFw_2cz3GuBE';
+
+document.getElementById('interestForm').addEventListener('submit', async e => {
+  e.preventDefault();
+
+  const form = e.currentTarget;
+  if (!form.reportValidity()) return;
+
+  const message = document.getElementById('formMsg');
+  const submitButton = form.querySelector('button[type="submit"]');
+
+  const data = {
+    gamer_name: form.elements.name.value.trim(),
+    email: form.elements.email.value.trim(),
+    country: form.elements.country.value,
+    game: form.elements.game.value.trim() || null,
+    participation_role: form.elements.role.value
+  };
+
+  if (!data.gamer_name || !data.email || !data.country) {
+    message.textContent = 'Completa los campos obligatorios.';
+    return;
+  }
+
+  submitButton.disabled = true;
+  submitButton.textContent = 'Enviando...';
+  message.textContent = '';
+  message.style.color = 'var(--muted)';
+
+  try {
+    const response = await fetch(`${SUPABASE_URL}/rest/v1/community_interest`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'apikey': SUPABASE_ANON_KEY,
+        'Prefer': 'return=minimal'
+      },
+      body: JSON.stringify(data)
+    });
+
+    if (!response.ok) {
+      const detail = await response.text();
+      console.error('Error de Supabase:', response.status, detail);
+      throw new Error('No se pudo guardar tu registro. Intenta nuevamente más tarde.');
+    }
+
+    message.textContent = '¡Listo! Tu interés fue enviado correctamente a LATAM ESPORTS.';
+    message.style.color = 'var(--green)';
+    form.reset();
+  } catch (error) {
+    console.error(error);
+    message.textContent = error.message || 'Ocurrió un error de conexión. Intenta nuevamente.';
+    message.style.color = '#ff9b9b';
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = 'Enviar mi registro';
+  }
+});
+</script></body></html>
