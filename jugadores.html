@@ -12,7 +12,7 @@
       <a href="jugadores.html">Jugadores</a><a href="equipos.html">Equipos</a>
       <a href="comunidad.html">Comunidad</a><a href="nosotros.html">Nosotros</a>
       <a href="contacto.html">Contacto</a>
-    <a id="profileNavLink" href="jugadores.html">LE</a></nav>
+    <a id="profileNavLink" href="jugadores.html#signup-form">LE</a></nav>
   </div>
 </header><main class="container page-content"><section class="auth-panel card">
 <h1>Jugadores</h1><p>Regístrate o inicia sesión para comenzar a crear tu perfil competitivo en LATAM ESPORTS.</p>
@@ -53,7 +53,7 @@ if (SUPABASE_PUBLISHABLE_KEY.startsWith("ey") || SUPABASE_PUBLISHABLE_KEY.length
  const link=document.getElementById('profileNavLink');
  if(!link||!window.supabase)return;
  const client=window.supabase.createClient('https://muhiyksglvwdeiqbxivc.supabase.co','sb_publishable_LASpiAqBBZExk6elegnXFw_2cz3GuBE');
- async function updateProfileLink(){const {data}=await client.auth.getSession();if(data.session){link.textContent='Tu perfil';link.href='perfil.html';}else{link.textContent='LE';link.href='jugadores.html';}}
+ async function updateProfileLink(){const {data}=await client.auth.getSession();if(data.session){link.textContent='Tu perfil';link.href='perfil.html';}else{link.textContent='LE';link.href='jugadores.html#signup-form';}}
  updateProfileLink();client.auth.onAuthStateChange(()=>updateProfileLink());
 })();
 </script>
