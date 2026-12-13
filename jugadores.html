@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#071225"><meta name="description" content="Registro e inicio de sesión para jugadores de LATAM ESPORTS.">
+<meta name="theme-color" content="#071225"><meta name="description" content="Directorio público de jugadores de LATAM ESPORTS.">
 <title>Jugadores | LATAM ESPORTS</title><link rel="stylesheet" href="styles.css">
 </head><body><header class="site-header">
   <div class="container header-inner">
@@ -12,7 +12,7 @@
       <a href="jugadores.html">Jugadores</a><a href="equipos.html">Equipos</a>
       <a href="comunidad.html">Comunidad</a><a href="nosotros.html">Nosotros</a>
       <a href="contacto.html">Contacto</a>
-    <a id="profileNavLink" href="jugadores.html#signup-form">LE</a></nav>
+    <a id="profileNavLink" href="perfil.html">Perfil</a></nav>
   </div>
 </header><main class="container page-content">
 <section class="auth-panel card">
@@ -24,13 +24,7 @@
 <div id="playerDirectory" class="player-grid"><p class="directory-message">Cargando jugadores…</p></div>
 <p class="small-note">Solo aparecerán los perfiles que estén publicados por sus jugadores. No se mostrarán correos ni datos privados.</p>
 </section>
-<section class="auth-panel card" id="signup-form">
-<h1>Únete a LATAM ESPORTS</h1><p>Crea tu cuenta y registra tu nombre gamer y juego principal para aparecer en el directorio.</p>
-<div class="auth-grid">
-<form id="signup-form"><h2>Crear cuenta</h2><label>Nombre gamer<input type="text" id="signup-gamer" required maxlength="24" autocomplete="nickname"></label><label>Juego principal<select id="signup-game" required><option value="Free Fire">Free Fire</option><option value="Blood Strike">Blood Strike</option></select></label><label>Correo electrónico<input type="email" id="signup-email" required autocomplete="email"></label><label>Contraseña<input type="password" id="signup-password" required minlength="6" autocomplete="new-password"></label><button class="btn" type="submit">Registrarme</button></form>
-<form id="login-form"><h2>Iniciar sesión</h2><label>Correo electrónico<input type="email" id="login-email" required autocomplete="email"></label><label>Contraseña<input type="password" id="login-password" required autocomplete="current-password"></label><button class="btn" type="submit">Entrar</button></form>
-</div><div id="auth-status" role="status"></div><div id="account-box" hidden><h2>Sesión activa</h2><p id="account-email"></p><button class="btn btn-secondary" id="logout-btn">Cerrar sesión</button></div>
-<p class="small-note">Al registrarte, usa un correo al que tengas acceso. La creación de cuenta todavía no equivale a inscripción en torneos.</p></section></main>
+</main>
 <footer class="site-footer"><div class="container"><p>LATAM ESPORTS · Organización independiente nacida en Colombia.</p><p>EL TALENTO NO TIENE FRONTERAS. No representa afiliación oficial con publishers o desarrolladores de videojuegos.</p></div></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -63,7 +57,7 @@ if (SUPABASE_PUBLISHABLE_KEY.startsWith("ey") || SUPABASE_PUBLISHABLE_KEY.length
  const link=document.getElementById('profileNavLink');
  if(!link||!window.supabase)return;
  const client=window.supabase.createClient('https://muhiyksglvwdeiqbxivc.supabase.co','sb_publishable_LASpiAqBBZExk6elegnXFw_2cz3GuBE');
- async function updateProfileLink(){const {data}=await client.auth.getSession();if(data.session){link.textContent='Tu perfil';link.href='perfil.html';}else{link.textContent='LE';link.href='jugadores.html#signup-form';}}
+ async function updateProfileLink(){const {data}=await client.auth.getSession();if(data.session){link.textContent='Tu perfil';link.href='perfil.html';}else{link.textContent='Perfil';link.href='perfil.html';}}
  updateProfileLink();client.auth.onAuthStateChange(()=>updateProfileLink());
 })();
 </script>
