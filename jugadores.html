@@ -87,4 +87,20 @@ if (SUPABASE_PUBLISHABLE_KEY.startsWith("ey") || SUPABASE_PUBLISHABLE_KEY.length
  }));
  document.addEventListener('keydown',e=>{if(e.key==='Escape'){nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.innerHTML='☰ <span>MENÚ</span>';}});
 })();
+</script><script>
+(function(){
+ const client=window.supabase.createClient('https://muhiyksglvwdeiqbxivc.supabase.co','sb_publishable_LASpiAqBBZExk6elegnXFw_2cz3GuBE');
+ const box=document.getElementById('playerDirectory');
+ const tabs=[...document.querySelectorAll('.game-tab')];
+ async function showPlayers(game){
+  box.innerHTML='<p class="directory-message">Buscando jugadores de '+game+'…</p>';
+  const {data,error}=await client.from('player_directory').select('gamer_tag,country,team_name,avatar_url').eq('game',game).eq('is_public',true).order('gamer_tag');
+  if(error){box.innerHTML='<p class="directory-message">El directorio se está preparando. Cuando conectemos la tabla de jugadores aparecerán aquí.</p>';return;}
+  if(!data||!data.length){box.innerHTML='<p class="directory-message">Todavía no hay jugadores publicados en este juego. ¡Puedes ser el primero!</p>';return;}
+  box.innerHTML=data.map(p=>'<article class="player-card"><div class="player-avatar">'+(p.avatar_url?'<img src="'+p.avatar_url+'" alt="Avatar de '+escapeHtml(p.gamer_tag)+'">':'<span>LE</span>')+'</div><h3>'+escapeHtml(p.gamer_tag)+'</h3><span class="tag">'+escapeHtml(game)+'</span>'+(p.country?'<p>🌎 '+escapeHtml(p.country)+'</p>':'')+(p.team_name?'<p>Equipo: '+escapeHtml(p.team_name)+'</p>':'')+'</article>').join('');
+ }
+ function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+ tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(x=>x.classList.toggle('active',x===t));showPlayers(t.dataset.game);}));
+ showPlayers('Free Fire');
+})();
 </script></body></html>
