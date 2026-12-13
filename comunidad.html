@@ -6,7 +6,8 @@
 </head><body><header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="index.html"><span class="brand-mark">LE</span><span>LATAM <strong>ESPORTS</strong></span></a>
-    <nav class="main-nav">
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="siteNav">☰ <span>MENÚ</span></button>
+    <nav class="main-nav" id="siteNav">
       <a href="index.html">Inicio</a><a href="torneos.html">Torneos</a>
       <a href="jugadores.html">Jugadores</a><a href="equipos.html">Equipos</a>
       <a href="comunidad.html">Comunidad</a><a href="nosotros.html">Nosotros</a>
@@ -27,10 +28,6 @@
 </div></main>
 <footer class="site-footer"><div class="container"><p>LATAM ESPORTS · Organización independiente nacida en Colombia.</p><p>EL TALENTO NO TIENE FRONTERAS. No representa afiliación oficial con publishers o desarrolladores de videojuegos.</p></div></footer>
 <script>
-document.getElementById('year').textContent=new Date().getFullYear();
-const menuBtn=document.getElementById('menuBtn'),navLinks=document.getElementById('navLinks');
-menuBtn.addEventListener('click',()=>navLinks.classList.toggle('open'));
-navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
 // Configuración de Supabase. La clave publishable es apta para uso en el navegador;
 // los permisos reales los controla RLS en la base de datos.
 const SUPABASE_URL = 'https://muhiyksglvwdeiqbxivc.supabase.co';
@@ -92,4 +89,22 @@ document.getElementById('interestForm').addEventListener('submit', async e => {
     submitButton.textContent = 'Enviar mi registro';
   }
 });
+</script><script>
+(function(){
+ const toggle=document.getElementById('menuToggle');
+ const nav=document.getElementById('siteNav');
+ if(!toggle||!nav)return;
+ toggle.addEventListener('click',()=>{
+   const open=nav.classList.toggle('open');
+   toggle.setAttribute('aria-expanded',String(open));
+   toggle.setAttribute('aria-label',open?'Cerrar menú de navegación':'Abrir menú de navegación');
+   toggle.innerHTML=open?'✕ <span>CERRAR</span>':'☰ <span>MENÚ</span>';
+ });
+ nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{
+   nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');
+   toggle.setAttribute('aria-label','Abrir menú de navegación');
+   toggle.innerHTML='☰ <span>MENÚ</span>';
+ }));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.innerHTML='☰ <span>MENÚ</span>';}});
+})();
 </script></body></html>
