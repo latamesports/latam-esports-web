@@ -20,8 +20,6 @@
 <div class="game-tabs" id="gameTabs" role="group" aria-label="Filtrar jugadores por videojuego">
 <button type="button" class="game-tab active" data-game="Free Fire">🔥 Free Fire</button>
 <button type="button" class="game-tab" data-game="Blood Strike">🎯 Blood Strike</button>
-<button type="button" class="game-tab" data-game="PC">🖥️ Juegos de PC</button>
-<button type="button" class="game-tab" data-game="Otros">🎮 Otros</button>
 </div>
 <div id="playerDirectory" class="player-grid"><p class="directory-message">Cargando jugadores…</p></div>
 <p class="small-note">Solo aparecerán los perfiles que estén publicados por sus jugadores. No se mostrarán correos ni datos privados.</p>
@@ -29,7 +27,7 @@
 <section class="auth-panel card" id="signup-form">
 <h1>Únete a LATAM ESPORTS</h1><p>Crea tu cuenta y registra tu nombre gamer y juego principal para aparecer en el directorio.</p>
 <div class="auth-grid">
-<form id="signup-form"><h2>Crear cuenta</h2><label>Nombre gamer<input type="text" id="signup-gamer" required maxlength="24" autocomplete="nickname"></label><label>Juego principal<select id="signup-game" required><option value="Free Fire">Free Fire</option><option value="Blood Strike">Blood Strike</option><option value="PC">Juegos de PC</option><option value="Otros">Otros videojuegos</option></select></label><label>Correo electrónico<input type="email" id="signup-email" required autocomplete="email"></label><label>Contraseña<input type="password" id="signup-password" required minlength="6" autocomplete="new-password"></label><button class="btn" type="submit">Registrarme</button></form>
+<form id="signup-form"><h2>Crear cuenta</h2><label>Nombre gamer<input type="text" id="signup-gamer" required maxlength="24" autocomplete="nickname"></label><label>Juego principal<select id="signup-game" required><option value="Free Fire">Free Fire</option><option value="Blood Strike">Blood Strike</option></select></label><label>Correo electrónico<input type="email" id="signup-email" required autocomplete="email"></label><label>Contraseña<input type="password" id="signup-password" required minlength="6" autocomplete="new-password"></label><button class="btn" type="submit">Registrarme</button></form>
 <form id="login-form"><h2>Iniciar sesión</h2><label>Correo electrónico<input type="email" id="login-email" required autocomplete="email"></label><label>Contraseña<input type="password" id="login-password" required autocomplete="current-password"></label><button class="btn" type="submit">Entrar</button></form>
 </div><div id="auth-status" role="status"></div><div id="account-box" hidden><h2>Sesión activa</h2><p id="account-email"></p><button class="btn btn-secondary" id="logout-btn">Cerrar sesión</button></div>
 <p class="small-note">Al registrarte, usa un correo al que tengas acceso. La creación de cuenta todavía no equivale a inscripción en torneos.</p></section></main>
