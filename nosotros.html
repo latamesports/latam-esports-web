@@ -12,7 +12,7 @@
       <a href="jugadores.html">Jugadores</a><a href="equipos.html">Equipos</a>
       <a href="comunidad.html">Comunidad</a><a href="nosotros.html">Nosotros</a>
       <a href="contacto.html">Contacto</a>
-    <a id="profileNavLink" href="jugadores.html#signup-form">LE</a></nav>
+    <a id="profileNavLink" href="perfil.html">Perfil</a></nav>
   </div>
 </header><main class="container page-content"><div class="wrap"><div class="section-head"><div class="eyebrow">Quiénes somos</div><h2>Una organización con visión latinoamericana</h2><p>LATAM ESPORTS es un proyecto independiente nacido en Colombia, enfocado en desarrollar y gestionar iniciativas competitivas de esports.</p></div><div class="cards"><article class="card"><div class="ico">🎯</div><h3>Misión</h3><p>Crear oportunidades competitivas accesibles y conectar jugadores, equipos y comunidades mediante eventos organizados con transparencia.</p></article><article class="card"><div class="ico">🌐</div><h3>Visión</h3><p>Construir una organización reconocida en Latinoamérica por la calidad de sus competiciones y el respeto a sus comunidades.</p></article><article class="card"><div class="ico">⚖️</div><h3>Principios</h3><p>Juego limpio, inclusión, transparencia, respeto a las reglas de cada videojuego y responsabilidad con los participantes.</p></article></div></div></main>
 <footer class="site-footer"><div class="container"><p>LATAM ESPORTS · Organización independiente nacida en Colombia.</p><p>EL TALENTO NO TIENE FRONTERAS. No representa afiliación oficial con publishers o desarrolladores de videojuegos.</p></div></footer>
@@ -22,7 +22,7 @@
  const link=document.getElementById('profileNavLink');
  if(!link||!window.supabase)return;
  const client=window.supabase.createClient('https://muhiyksglvwdeiqbxivc.supabase.co','sb_publishable_LASpiAqBBZExk6elegnXFw_2cz3GuBE');
- async function updateProfileLink(){const {data}=await client.auth.getSession();if(data.session){link.textContent='Tu perfil';link.href='perfil.html';}else{link.textContent='LE';link.href='jugadores.html#signup-form';}}
+ async function updateProfileLink(){const {data}=await client.auth.getSession();if(data.session){link.textContent='Tu perfil';link.href='perfil.html';}else{link.textContent='Perfil';link.href='perfil.html';}}
  updateProfileLink();client.auth.onAuthStateChange(()=>updateProfileLink());
 })();
 </script>
