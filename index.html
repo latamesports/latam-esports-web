@@ -19,6 +19,16 @@
 <div class="hero-card"><div class="monogram">LE</div><h2>LATAM ESPORTS</h2><p>PC · MOBILE · CROSSPLAY</p><div class="stats"><div class="stat"><b>CO</b><span>Origen</span></div><div class="stat"><b>LATAM</b><span>Visión</span></div><div class="stat"><b>LE</b><span>Comunidad</span></div></div></div>
 </div></main>
 <footer class="site-footer"><div class="container"><p>LATAM ESPORTS · Organización independiente nacida en Colombia.</p><p>EL TALENTO NO TIENE FRONTERAS. No representa afiliación oficial con publishers o desarrolladores de videojuegos.</p></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+ const link=document.getElementById('profileNavLink');
+ if(!link||!window.supabase)return;
+ const client=window.supabase.createClient('https://muhiyksglvwdeiqbxivc.supabase.co','sb_publishable_LASpiAqBBZExk6elegnXFw_2cz3GuBE');
+ async function updateProfileLink(){const {data}=await client.auth.getSession();if(data.session){link.textContent='Tu perfil';link.href='perfil.html';}else{link.textContent='LE';link.href='jugadores.html';}}
+ updateProfileLink();client.auth.onAuthStateChange(()=>updateProfileLink());
+})();
+</script>
 <script>
 (function(){
  const toggle=document.getElementById('menuToggle');
