@@ -12,7 +12,7 @@
       <a href="jugadores.html">Jugadores</a><a href="equipos.html">Equipos</a>
       <a href="comunidad.html">Comunidad</a><a href="nosotros.html">Nosotros</a>
       <a href="contacto.html">Contacto</a>
-    <a id="profileNavLink" href="jugadores.html">LE</a></nav>
+    <a id="profileNavLink" href="jugadores.html#signup-form">LE</a></nav>
   </div>
 </header><main class="container page-content"><section><h1>Equipos</h1><div class="card"><h2>Zona de equipos</h2><p>Esta sección será el espacio para crear equipos, administrar integrantes y gestionar capitanes.</p><p class="status">EN PREPARACIÓN</p><p>La conexión de creación y gestión de equipos se habilitará después de revisar las políticas de seguridad de Supabase.</p><a class="btn" href="jugadores.html">Crear cuenta / iniciar sesión</a></div></section></main>
 <footer class="site-footer"><div class="container"><p>LATAM ESPORTS · Organización independiente nacida en Colombia.</p><p>EL TALENTO NO TIENE FRONTERAS. No representa afiliación oficial con publishers o desarrolladores de videojuegos.</p></div></footer>
@@ -22,7 +22,7 @@
  const link=document.getElementById('profileNavLink');
  if(!link||!window.supabase)return;
  const client=window.supabase.createClient('https://muhiyksglvwdeiqbxivc.supabase.co','sb_publishable_LASpiAqBBZExk6elegnXFw_2cz3GuBE');
- async function updateProfileLink(){const {data}=await client.auth.getSession();if(data.session){link.textContent='Tu perfil';link.href='perfil.html';}else{link.textContent='LE';link.href='jugadores.html';}}
+ async function updateProfileLink(){const {data}=await client.auth.getSession();if(data.session){link.textContent='Tu perfil';link.href='perfil.html';}else{link.textContent='LE';link.href='jugadores.html#signup-form';}}
  updateProfileLink();client.auth.onAuthStateChange(()=>updateProfileLink());
 })();
 </script>
