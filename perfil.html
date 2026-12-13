@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071225"><meta name="description" content="Perfil personal de LATAM ESPORTS.">
+<title>Tu perfil | LATAM ESPORTS</title><link rel="stylesheet" href="styles.css">
+</head><body><header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="index.html"><span class="brand-mark">LE</span><span>LATAM <strong>ESPORTS</strong></span></a>
+<button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="siteNav">☰ <span>MENÚ</span></button>
+<nav class="main-nav" id="siteNav">
+<a href="index.html">Inicio</a><a href="torneos.html">Torneos</a><a href="jugadores.html">Jugadores</a><a href="equipos.html">Equipos</a><a href="comunidad.html">Comunidad</a><a href="nosotros.html">Nosotros</a><a href="contacto.html">Contacto</a><a id="profileNavLink" href="perfil.html">Tu perfil</a>
+</nav></div></header>
+<main class="container page-content"><section class="auth-panel card">
+<div class="eyebrow">Área personal · LE</div><h1>Tu perfil</h1><p>Bienvenido a tu espacio personal de LATAM ESPORTS.</p>
+<div id="profileLoading" role="status">Comprobando tu sesión…</div>
+<div id="profileContent" hidden><div class="card"><span class="tag">Cuenta activa</span><h2>Datos de acceso</h2><p>Correo electrónico</p><h3 id="profileEmail"></h3><p class="small-note">Este es el inicio de tu perfil. Más adelante podremos agregar tu apodo gamer, país, juego principal, equipo y estadísticas.</p></div><button class="btn" id="logoutButton" type="button">Cerrar sesión</button></div>
+<div id="profileMessage" role="status"></div>
+</section></main>
+<footer class="site-footer"><div class="container"><p>LATAM ESPORTS · Organización independiente nacida en Colombia.</p><p>EL TALENTO NO TIENE FRONTERAS. No representa afiliación oficial con publishers o desarrolladores de videojuegos.</p></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const client=window.supabase.createClient('https://muhiyksglvwdeiqbxivc.supabase.co','sb_publishable_LASpiAqBBZExk6elegnXFw_2cz3GuBE');
+async function loadProfile(){const {data,error}=await client.auth.getSession();document.getElementById('profileLoading').hidden=true;if(error||!data.session){document.getElementById('profileMessage').textContent='No has iniciado sesión. Te llevaremos a la página de acceso.';setTimeout(()=>location.href='jugadores.html',1200);return;}document.getElementById('profileContent').hidden=false;document.getElementById('profileEmail').textContent=data.session.user.email||'Correo no disponible';}
+document.getElementById('logoutButton').addEventListener('click',async()=>{await client.auth.signOut();location.href='index.html';});
+loadProfile();
+</script>
+<script>
+(function(){const toggle=document.getElementById('menuToggle');const nav=document.getElementById('siteNav');if(!toggle||!nav)return;toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Cerrar menú de navegación':'Abrir menú de navegación');toggle.innerHTML=open?'✕ <span>CERRAR</span>':'☰ <span>MENÚ</span>';});nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.innerHTML='☰ <span>MENÚ</span>';}));document.addEventListener('keydown',e=>{if(e.key==='Escape'){nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.innerHTML='☰ <span>MENÚ</span>';}});})();
+</script></body></html>
