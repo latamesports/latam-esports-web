@@ -18,6 +18,16 @@
 <div class="tournament"><div><span class="tag">Proyecto piloto en preparación</span><h3>LE Community Cup #001</h3><p>Blood Strike · Escuadras · 15 equipos propuestos · Inscripción gratuita prevista.</p><p class="small" style="margin-top:10px">El evento no está abierto. La autorización y las condiciones técnicas están pendientes de confirmación.</p></div><span class="status">NO ABIERTO</span></div>
 </div></main>
 <footer class="site-footer"><div class="container"><p>LATAM ESPORTS · Organización independiente nacida en Colombia.</p><p>EL TALENTO NO TIENE FRONTERAS. No representa afiliación oficial con publishers o desarrolladores de videojuegos.</p></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+ const link=document.getElementById('profileNavLink');
+ if(!link||!window.supabase)return;
+ const client=window.supabase.createClient('https://muhiyksglvwdeiqbxivc.supabase.co','sb_publishable_LASpiAqBBZExk6elegnXFw_2cz3GuBE');
+ async function updateProfileLink(){const {data}=await client.auth.getSession();if(data.session){link.textContent='Tu perfil';link.href='perfil.html';}else{link.textContent='LE';link.href='jugadores.html';}}
+ updateProfileLink();client.auth.onAuthStateChange(()=>updateProfileLink());
+})();
+</script>
 <script>
 (function(){
  const toggle=document.getElementById('menuToggle');
