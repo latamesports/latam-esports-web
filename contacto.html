@@ -16,6 +16,16 @@
   </div>
 </header><main class="container page-content"><div class="wrap"><div class="section-head"><div class="eyebrow">Mantente conectado</div><h2>Sigue el proyecto</h2><p>Los anuncios y novedades se publicarán en nuestros canales sociales.</p></div><div class="cards"><a class="card" href="https://www.instagram.com/latamesportsco/" target="_blank" rel="noopener"><div class="ico">📸</div><h3>Instagram</h3><p class="social">@LATAMESPORTSCO</p></a><a class="card" href="https://www.tiktok.com/@latamesports6" target="_blank" rel="noopener"><div class="ico">🎵</div><h3>TikTok</h3><p class="social">@latamesports6</p></a><div class="card"><div class="ico">✉️</div><h3>Correo</h3><p>Agrega aquí el correo institucional público cuando decidas publicarlo.</p></div></div></div></main>
 <footer class="site-footer"><div class="container"><p>LATAM ESPORTS · Organización independiente nacida en Colombia.</p><p>EL TALENTO NO TIENE FRONTERAS. No representa afiliación oficial con publishers o desarrolladores de videojuegos.</p></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+ const link=document.getElementById('profileNavLink');
+ if(!link||!window.supabase)return;
+ const client=window.supabase.createClient('https://muhiyksglvwdeiqbxivc.supabase.co','sb_publishable_LASpiAqBBZExk6elegnXFw_2cz3GuBE');
+ async function updateProfileLink(){const {data}=await client.auth.getSession();if(data.session){link.textContent='Tu perfil';link.href='perfil.html';}else{link.textContent='LE';link.href='jugadores.html';}}
+ updateProfileLink();client.auth.onAuthStateChange(()=>updateProfileLink());
+})();
+</script>
 <script>
 (function(){
  const toggle=document.getElementById('menuToggle');
