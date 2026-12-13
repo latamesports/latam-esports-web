@@ -12,7 +12,7 @@
       <a href="jugadores.html">Jugadores</a><a href="equipos.html">Equipos</a>
       <a href="comunidad.html">Comunidad</a><a href="nosotros.html">Nosotros</a>
       <a href="contacto.html">Contacto</a>
-    <a id="profileNavLink" href="jugadores.html">LE</a></nav>
+    <a id="profileNavLink" href="jugadores.html#signup-form">LE</a></nav>
   </div>
 </header><main class="container page-content"><div class="wrap"><div class="section-head"><div class="eyebrow">Competición</div><h2>Torneos y eventos</h2><p>Consulta aquí el estado de nuestras iniciativas. Solo anunciaremos fechas e inscripciones cuando estén confirmadas.</p></div>
 <div class="tournament"><div><span class="tag">Proyecto piloto en preparación</span><h3>LE Community Cup #001</h3><p>Blood Strike · Escuadras · 15 equipos propuestos · Inscripción gratuita prevista.</p><p class="small" style="margin-top:10px">El evento no está abierto. La autorización y las condiciones técnicas están pendientes de confirmación.</p></div><span class="status">NO ABIERTO</span></div>
@@ -24,7 +24,7 @@
  const link=document.getElementById('profileNavLink');
  if(!link||!window.supabase)return;
  const client=window.supabase.createClient('https://muhiyksglvwdeiqbxivc.supabase.co','sb_publishable_LASpiAqBBZExk6elegnXFw_2cz3GuBE');
- async function updateProfileLink(){const {data}=await client.auth.getSession();if(data.session){link.textContent='Tu perfil';link.href='perfil.html';}else{link.textContent='LE';link.href='jugadores.html';}}
+ async function updateProfileLink(){const {data}=await client.auth.getSession();if(data.session){link.textContent='Tu perfil';link.href='perfil.html';}else{link.textContent='LE';link.href='jugadores.html#signup-form';}}
  updateProfileLink();client.auth.onAuthStateChange(()=>updateProfileLink());
 })();
 </script>
