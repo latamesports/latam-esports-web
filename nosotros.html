@@ -6,7 +6,8 @@
 </head><body><header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="index.html"><span class="brand-mark">LE</span><span>LATAM <strong>ESPORTS</strong></span></a>
-    <nav class="main-nav">
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="siteNav">☰ <span>MENÚ</span></button>
+    <nav class="main-nav" id="siteNav">
       <a href="index.html">Inicio</a><a href="torneos.html">Torneos</a>
       <a href="jugadores.html">Jugadores</a><a href="equipos.html">Equipos</a>
       <a href="comunidad.html">Comunidad</a><a href="nosotros.html">Nosotros</a>
@@ -15,4 +16,22 @@
   </div>
 </header><main class="container page-content"><div class="wrap"><div class="section-head"><div class="eyebrow">Quiénes somos</div><h2>Una organización con visión latinoamericana</h2><p>LATAM ESPORTS es un proyecto independiente nacido en Colombia, enfocado en desarrollar y gestionar iniciativas competitivas de esports.</p></div><div class="cards"><article class="card"><div class="ico">🎯</div><h3>Misión</h3><p>Crear oportunidades competitivas accesibles y conectar jugadores, equipos y comunidades mediante eventos organizados con transparencia.</p></article><article class="card"><div class="ico">🌐</div><h3>Visión</h3><p>Construir una organización reconocida en Latinoamérica por la calidad de sus competiciones y el respeto a sus comunidades.</p></article><article class="card"><div class="ico">⚖️</div><h3>Principios</h3><p>Juego limpio, inclusión, transparencia, respeto a las reglas de cada videojuego y responsabilidad con los participantes.</p></article></div></div></main>
 <footer class="site-footer"><div class="container"><p>LATAM ESPORTS · Organización independiente nacida en Colombia.</p><p>EL TALENTO NO TIENE FRONTERAS. No representa afiliación oficial con publishers o desarrolladores de videojuegos.</p></div></footer>
-</body></html>
+<script>
+(function(){
+ const toggle=document.getElementById('menuToggle');
+ const nav=document.getElementById('siteNav');
+ if(!toggle||!nav)return;
+ toggle.addEventListener('click',()=>{
+   const open=nav.classList.toggle('open');
+   toggle.setAttribute('aria-expanded',String(open));
+   toggle.setAttribute('aria-label',open?'Cerrar menú de navegación':'Abrir menú de navegación');
+   toggle.innerHTML=open?'✕ <span>CERRAR</span>':'☰ <span>MENÚ</span>';
+ });
+ nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{
+   nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');
+   toggle.setAttribute('aria-label','Abrir menú de navegación');
+   toggle.innerHTML='☰ <span>MENÚ</span>';
+ }));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.innerHTML='☰ <span>MENÚ</span>';}});
+})();
+</script></body></html>
