@@ -89,7 +89,17 @@ document.getElementById('interestForm').addEventListener('submit', async e => {
     submitButton.textContent = 'Enviar mi registro';
   }
 });
-</script><script>
+</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+ const link=document.getElementById('profileNavLink');
+ if(!link||!window.supabase)return;
+ const client=window.supabase.createClient('https://muhiyksglvwdeiqbxivc.supabase.co','sb_publishable_LASpiAqBBZExk6elegnXFw_2cz3GuBE');
+ async function updateProfileLink(){const {data}=await client.auth.getSession();if(data.session){link.textContent='Tu perfil';link.href='perfil.html';}else{link.textContent='LE';link.href='jugadores.html';}}
+ updateProfileLink();client.auth.onAuthStateChange(()=>updateProfileLink());
+})();
+</script>
+<script>
 (function(){
  const toggle=document.getElementById('menuToggle');
  const nav=document.getElementById('siteNav');
