@@ -1,6 +1,6 @@
 -- LATAM ESPORTS WEB. Ejecutar en Supabase > SQL Editor antes de activar la web.
 create extension if not exists pgcrypto;
-create table if not exists public.profiles(id uuid primary key references auth.users(id) on delete cascade,gamer_tag text not null default 'Jugador',country text,avatar_url text,bio text,main_games text[] not null default '{}',is_public boolean not null default true,show_gamer_tag boolean not null default true,show_country boolean not null default true,show_games boolean not null default true,created_at timestamptz default now(),updated_at timestamptz default now());
+create table if not exists public.profiles(id uuid primary key references auth.users(id) on delete cascade,gamer_tag text not null default 'Jugador',country text,avatar_url text,bio text,main_games text[] not null default '{}',is_public boolean not null default false,show_gamer_tag boolean not null default false,show_country boolean not null default true,show_games boolean not null default false,created_at timestamptz default now(),updated_at timestamptz default now());
 create table if not exists public.teams(id uuid primary key default gen_random_uuid(),name text not null,tag text,game text not null,description text,created_by uuid not null references auth.users(id),is_public boolean default true,created_at timestamptz default now());
 create table if not exists public.team_members(id uuid primary key default gen_random_uuid(),team_id uuid references public.teams(id) on delete cascade,user_id uuid references auth.users(id) on delete cascade,role text default 'player' check(role in('captain','player')),status text default 'active' check(status in('invited','active','rejected')),created_at timestamptz default now(),unique(team_id,user_id));
 create table if not exists public.tournaments(id uuid primary key default gen_random_uuid(),title text not null,game text not null,description text,format text,rules text,status text default 'draft' check(status in('draft','open','closed','completed')),start_at timestamptz,max_teams int,created_by uuid references auth.users(id),created_at timestamptz default now());
@@ -21,7 +21,11 @@ alter table public.profiles add column if not exists main_games text[] not null 
 alter table public.profiles add column if not exists is_public boolean not null default true;
 alter table public.profiles add column if not exists show_gamer_tag boolean not null default true;
 alter table public.profiles add column if not exists show_country boolean not null default true;
-alter table public.profiles add column if not exists show_games boolean not null default true;
+alter table public.profiles add column if not exists show_games boolean not null default false;
+alter table public.profiles alter column is_public set default false;
+alter table public.profiles alter column show_gamer_tag set default false;
+alter table public.profiles alter column show_country set default true;
+alter table public.profiles alter column show_games set default false;
 alter table public.profiles add column if not exists created_at timestamptz default now();
 alter table public.profiles add column if not exists updated_at timestamptz default now();
 alter table public.teams add column if not exists tag text;
