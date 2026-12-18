@@ -12,6 +12,31 @@ create table if not exists public.news(id uuid primary key default gen_random_uu
 create table if not exists public.community_interest(id uuid primary key default gen_random_uuid(),gamer_name text not null,email text not null,country text not null,game text,participation_role text,consent boolean default true,created_at timestamptz default now());
 create table if not exists public.admin_users(user_id uuid primary key references auth.users(id) on delete cascade,role text default 'admin' check(role in('owner','admin','moderator')));
 create table if not exists public.admin_audit_log(id bigint generated always as identity primary key,actor_id uuid references auth.users(id),action text,entity text,entity_id text,details jsonb,created_at timestamptz default now());
+-- Compatibilidad con tablas creadas en etapas anteriores del proyecto.
+alter table public.profiles add column if not exists gamer_tag text default 'Jugador';
+alter table public.profiles add column if not exists country text;
+alter table public.profiles add column if not exists avatar_url text;
+alter table public.profiles add column if not exists bio text;
+alter table public.profiles add column if not exists main_games text[] not null default '{}';
+alter table public.profiles add column if not exists is_public boolean not null default true;
+alter table public.profiles add column if not exists show_gamer_tag boolean not null default true;
+alter table public.profiles add column if not exists show_country boolean not null default true;
+alter table public.profiles add column if not exists show_games boolean not null default true;
+alter table public.profiles add column if not exists created_at timestamptz default now();
+alter table public.profiles add column if not exists updated_at timestamptz default now();
+alter table public.teams add column if not exists tag text;
+alter table public.teams add column if not exists game text;
+alter table public.teams add column if not exists description text;
+alter table public.teams add column if not exists created_by uuid references auth.users(id);
+alter table public.teams add column if not exists is_public boolean default true;
+alter table public.community_interest add column if not exists consent boolean default true;
+alter table public.community_interest add column if not exists created_at timestamptz default now();
+insert into public.profiles(id,gamer_tag) select id,coalesce(nullif(raw_user_meta_data->>'gamer_tag',''),'Jugador') from auth.users on conflict(id) do nothing;
+do $begin
+ if not exists(select 1 from pg_constraint where conname='player_stats_profile_fk') then
+  alter table public.player_stats add constraint player_stats_profile_fk foreign key(user_id) references public.profiles(id) on delete cascade;
+ end if;
+end$;
 create or replace function public.is_le_admin() returns boolean language sql stable security definer set search_path=public as $$select exists(select 1 from public.admin_users where user_id=auth.uid())$$;
 create or replace function public.handle_new_user() returns trigger language plpgsql security definer set search_path=public as $$begin insert into public.profiles(id,gamer_tag) values(new.id,coalesce(nullif(new.raw_user_meta_data->>'gamer_tag',''),'Jugador')) on conflict(id) do nothing;return new;end$$;
 drop trigger if exists le_auth_user_created on auth.users;
