@@ -1,0 +1,1 @@
+window.LE_CONFIG={url:"https://muhiyksglvwdeiqbxivc.supabase.co",key:"sb_publishable_LASpiAqBBZExk6elegnXFw_2cz3GuBE"};
