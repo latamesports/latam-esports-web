@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /panel.html
+Disallow: /perfil.html
+Sitemap: https://latamesports.github.io/latam-esports-web/sitemap.xml
