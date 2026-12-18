@@ -1,20 +1,12 @@
-LATAM ESPORTS — paquete inicial de páginas separadas
+LATAM ESPORTS — plataforma web
 
-Incluye:
-- index.html (inicio)
-- torneos.html
-- jugadores.html (estructura de registro/login con Supabase Auth)
-- equipos.html (sección inicial, todavía no conectada a operaciones CRUD)
-- comunidad.html (conserva el formulario original y scripts encontrados en el HTML base)
-- nosotros.html
-- contacto.html
-- panel.html (estructura inicial del Centro de mando)
-- styles.css
+Páginas: Inicio, LE, Torneos, Jugadores, Equipos, Rankings, Noticias, Comunidad, Nosotros, Contacto, Perfil, Centro de mando y Privacidad.
 
-IMPORTANTE:
-1. La clave publishable/anon de Supabase ya está incluida en jugadores.html, recuperada del HTML anterior de LATAM ESPORTS.
-2. No pegues nunca una service_role/secret key en archivos del sitio.
-3. Antes de publicar, revisa comunidad.html para confirmar que el formulario original y su lógica quedaron conservados.
-4. Equipos y panel son estructuras iniciales; no se presentan como funciones completas todavía.
-5. Mantén la Community Cup #001 como NO ABIERTO hasta tener autorización/condiciones confirmadas.
-6. Sube todos estos archivos juntos a la raíz del repositorio GitHub Pages, conservando index.html como página principal.
+ACTIVACIÓN OBLIGATORIA:
+1. Supabase > SQL Editor > ejecutar completo supabase-schema.sql.
+2. Authentication > URL Configuration: Site URL https://latamesports.github.io y añadir el dominio como Redirect URL.
+3. Crear una cuenta propia en Perfil y copiar su UUID desde Authentication > Users.
+4. En SQL Editor ejecutar: INSERT INTO public.admin_users(user_id,role) VALUES('UUID_DE_TU_CUENTA','owner');
+5. Probar RLS con cuentas separadas de jugador y administrador antes de abrir al público.
+
+La clave publishable es pública por diseño; nunca publicar service_role/secret keys. El sitio no modifica la app móvil. La política de privacidad es un borrador que debe completarse con los datos legales del responsable y revisarse antes de uso real.
