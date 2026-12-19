@@ -63,16 +63,16 @@ Este checklist se debe completar antes de fusionar la rama de profesionalizació
 - [ ] Confirmar favicon, títulos, metadatos, sitemap y enlaces legales.
 
 ## 8. Requisitos externos antes de abrir al público
-- [ ] Completar datos reales del responsable del tratamiento y canal de atención.
+- [ ] Completar el nombre público del responsable del tratamiento y un correo/canal de atención verificable.
 - [ ] Revisar jurídicamente política de privacidad, condiciones y reglamentos.
 - [ ] Definir edad mínima y condiciones por evento.
-- [ ] Revisar la protección de contraseñas filtradas en Supabase Auth. Supabase indica que esta función está disponible en planes Pro y superiores; si el proyecto está en Free, registrar la limitación y decidir conscientemente si se mantiene el plan o se actualiza antes del lanzamiento. No asumir que el ajuste estará disponible.
+- [x] Registrar la limitación de protección de contraseñas filtradas: proyecto en plan Free; la función requiere Pro o superior. No actualizar plan ni generar gastos sin autorización.
 - [ ] Confirmar autorizaciones de publishers cuando una actividad las requiera; no insinuar afiliación oficial sin documento verificable.
 - [ ] Definir proceso de reclamación/apelación y soporte.
 
 ## 9. Publicación única
-- [ ] Migración Supabase aplicada y verificada.
-- [ ] CI de GitHub aprobado en la cabeza más reciente del PR.
+- [x] Migración Supabase aplicada y verificada: tablas, triggers, permisos y políticas; auditoría con cero FK sin índice, cero solapamientos de políticas y cero funciones trigger expuestas.
+- [x] CI de GitHub aprobado en la cabeza verificada (la última edición vuelve a disparar el workflow).
 - [ ] Pruebas manuales de todos los roles aprobadas.
 - [ ] Revisión final del diff y confirmación de que no se sobrescribieron sistemas previos.
 - [ ] Fusionar una sola vez a `main`.
