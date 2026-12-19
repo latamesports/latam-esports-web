@@ -63,9 +63,11 @@ Este checklist se debe completar antes de fusionar la rama de profesionalizació
 - [ ] Confirmar favicon, títulos, metadatos, sitemap y enlaces legales.
 
 ## 8. Requisitos externos antes de abrir al público
-- [ ] Completar el nombre público del responsable del tratamiento y un correo/canal de atención verificable.
+- [x] Registrar los datos públicos autorizados: LATAM ESPORTS, latamesports5@gmail.com, Colombia; edad mínima de 16 años para cuentas y torneos.
+- [ ] Identificar a la persona natural o jurídica que asume legalmente el tratamiento de datos y confirmar su capacidad para actuar como responsable.
 - [ ] Revisar jurídicamente política de privacidad, condiciones y reglamentos.
-- [ ] Definir edad mínima y condiciones por evento.
+- [x] Definir edad mínima anunciada de 16 años para cuentas y torneos.
+- [ ] Validar el procedimiento de autorización y consentimiento aplicable a participantes de 16 y 17 años.
 - [x] Registrar la limitación de protección de contraseñas filtradas: proyecto en plan Free; la función requiere Pro o superior. No actualizar plan ni generar gastos sin autorización.
 - [ ] Confirmar autorizaciones de publishers cuando una actividad las requiera; no insinuar afiliación oficial sin documento verificable.
 - [ ] Definir proceso de reclamación/apelación y soporte.
