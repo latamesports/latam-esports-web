@@ -282,3 +282,56 @@ begin
   end if;
  end loop;
 end $$;
+
+
+-- Consolidate permissive RLS policies so read policies do not overlap broad ALL policies.
+drop policy if exists "Admins can manage teams" on public.teams;
+drop policy if exists teams_captain_create on public.teams;
+create policy teams_captain_create on public.teams for insert to authenticated with check(
+ (captain_id=(select auth.uid()) and created_by=(select auth.uid())) or private.has_admin_permission('teams.manage')
+);
+drop policy if exists teams_captain_update on public.teams;
+create policy teams_captain_update on public.teams for update to authenticated
+ using(captain_id=(select auth.uid()) or created_by=(select auth.uid()) or private.has_admin_permission('teams.manage'))
+ with check(captain_id=(select auth.uid()) or created_by=(select auth.uid()) or private.has_admin_permission('teams.manage'));
+drop policy if exists teams_creator_delete on public.teams;
+create policy teams_creator_delete on public.teams for delete to authenticated using(created_by=(select auth.uid()) or private.has_admin_permission('teams.manage'));
+drop policy if exists teams_public_or_member_read on public.teams;
+create policy teams_public_or_member_read on public.teams for select to anon,authenticated using(is_public is true or captain_id=(select auth.uid()) or created_by=(select auth.uid()) or private.has_admin_permission('teams.manage'));
+
+drop policy if exists "Admins can manage tournaments" on public.tournaments;
+create policy tournaments_admin_insert on public.tournaments for insert to authenticated with check(private.has_admin_permission('tournaments.manage'));
+create policy tournaments_admin_update on public.tournaments for update to authenticated using(private.has_admin_permission('tournaments.manage')) with check(private.has_admin_permission('tournaments.manage'));
+create policy tournaments_admin_delete on public.tournaments for delete to authenticated using(private.has_admin_permission('tournaments.manage'));
+drop policy if exists tournaments_public_read on public.tournaments;
+create policy tournaments_public_read on public.tournaments for select to anon,authenticated using(status<>'draft' or private.has_admin_permission('tournaments.manage'));
+
+drop policy if exists matches_admin_write on public.matches;
+create policy matches_admin_insert on public.matches for insert to authenticated with check(private.has_admin_permission('results.manage'));
+create policy matches_admin_update on public.matches for update to authenticated using(private.has_admin_permission('results.manage')) with check(private.has_admin_permission('results.manage'));
+create policy matches_admin_delete on public.matches for delete to authenticated using(private.has_admin_permission('results.manage'));
+
+drop policy if exists match_results_admin_write on public.match_results;
+create policy match_results_admin_insert on public.match_results for insert to authenticated with check(private.has_admin_permission('results.manage'));
+create policy match_results_admin_update on public.match_results for update to authenticated using(private.has_admin_permission('results.manage')) with check(private.has_admin_permission('results.manage'));
+create policy match_results_admin_delete on public.match_results for delete to authenticated using(private.has_admin_permission('results.manage'));
+
+drop policy if exists news_admin_write on public.news;
+create policy news_admin_insert on public.news for insert to authenticated with check(private.has_admin_permission('community.manage'));
+create policy news_admin_update on public.news for update to authenticated using(private.has_admin_permission('community.manage')) with check(private.has_admin_permission('community.manage'));
+create policy news_admin_delete on public.news for delete to authenticated using(private.has_admin_permission('community.manage'));
+drop policy if exists news_public_published_read on public.news;
+create policy news_public_published_read on public.news for select to anon,authenticated using(published is true or private.has_admin_permission('community.manage'));
+
+drop policy if exists player_stats_admin_manage on public.player_stats;
+create policy player_stats_admin_insert on public.player_stats for insert to authenticated with check(private.has_admin_permission('results.manage'));
+create policy player_stats_admin_update on public.player_stats for update to authenticated using(private.has_admin_permission('results.manage')) with check(private.has_admin_permission('results.manage'));
+create policy player_stats_admin_delete on public.player_stats for delete to authenticated using(private.has_admin_permission('results.manage'));
+drop policy if exists player_stats_public_opt_in_read on public.player_stats;
+create policy player_stats_public_opt_in_read on public.player_stats for select to anon,authenticated using(
+ private.has_admin_permission('results.manage') or exists(select 1 from public.player_directory_public d where d.id=player_stats.user_id and d.stats_public is true)
+);
+
+drop policy if exists profiles_admin_read on public.profiles;
+drop policy if exists "Users can view own profile" on public.profiles;
+create policy "Users can view own profile" on public.profiles for select to authenticated using(id=(select auth.uid()) or private.has_admin_permission('profiles.view'));
