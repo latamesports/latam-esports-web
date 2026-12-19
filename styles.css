@@ -161,3 +161,31 @@
 
 /* Redes y datos competitivos en las tarjetas públicas de jugadores */
 .player-socials{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.player-social-link{display:inline-flex;align-items:center;padding:7px 11px;border:1px solid #245078;border-radius:9px;color:var(--cyan);font-size:13px;font-weight:800}.player-social-link:hover{background:#0c2947;border-color:var(--cyan)}.player-competitive-meta{color:var(--muted);font-size:13px;margin:10px 0 0}
+
+
+/* Equipos: tarjetas, identidad y herramientas de gestión */
+.team-public-card{padding:0;overflow:hidden;border-top:2px solid var(--team-accent,#19c8ff)}
+.team-banner{height:118px;background-size:cover;background-position:center;background-color:#101d32}
+.team-banner-empty{background:radial-gradient(ellipse at 70% 10%,color-mix(in srgb,var(--team-accent,#19c8ff) 35%,transparent),transparent 55%),linear-gradient(135deg,#101d32,#07101e)}
+.team-card-head{display:flex;align-items:center;gap:14px;padding:0 18px;margin-top:-28px;position:relative}
+.team-logo{width:66px;height:66px;object-fit:cover;border-radius:16px;border:3px solid #0b1424;background:#14243b;flex:none}
+.team-logo-empty{display:grid;place-items:center;color:var(--team-accent,#19c8ff);font-weight:900;font-size:22px}
+.team-card-head h3{margin:5px 0 0}
+.team-tag{margin:2px 0 0;opacity:.75;font-size:.9rem}
+.team-public-card>p,.team-meta,.team-socials{margin-left:18px;margin-right:18px}
+.team-slogan{color:var(--team-accent,#19c8ff);font-weight:700}
+.team-meta{display:flex;flex-wrap:wrap;gap:9px;align-items:center;font-size:.86rem;margin-top:12px}
+.team-recruitment{padding:5px 9px;border-radius:99px;background:#1b302d;color:#8cf0c5}
+.team-recruitment.closed{background:#33252b;color:#ffb3bf}
+.team-socials{display:flex;flex-wrap:wrap;gap:12px;padding:12px 0 17px}
+.team-socials a{color:var(--team-accent,#19c8ff);font-weight:700;text-decoration:none}
+.team-editor{margin:18px 0}
+.team-editor label{display:block;margin:12px 0}
+.team-editor input[type="color"]{display:block;width:100%;height:42px;padding:4px}
+.team-checkbox{display:flex!important;align-items:center;gap:10px}
+.team-checkbox input{width:auto!important}
+.team-status-card{margin-bottom:16px}
+.team-cooldown-card{border:1px solid #b88637;background:linear-gradient(135deg,rgba(184,134,55,.12),transparent)}
+.btn.danger{background:#8d2939;border:1px solid #c44a5e;color:#fff;margin:8px 0}
+.btn.danger:hover{background:#a93245}
+@media(max-width:600px){.team-banner{height:94px}.team-card-head{padding:0 13px;gap:10px}.team-logo{width:56px;height:56px}.team-public-card>p,.team-meta,.team-socials{margin-left:13px;margin-right:13px}}
