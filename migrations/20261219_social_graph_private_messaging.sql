@@ -114,3 +114,7 @@ end $$;
 revoke all on function public.notify_tournament_events() from public,anon,authenticated;
 drop trigger if exists trg_notify_tournament_entry on public.tournament_entries;create trigger trg_notify_tournament_entry after update of status on public.tournament_entries for each row execute function public.notify_tournament_events();
 drop trigger if exists trg_notify_match_scheduled on public.matches;create trigger trg_notify_match_scheduled after insert on public.matches for each row execute function public.notify_tournament_events();
+
+create or replace function public.unblock_platform_user(p_other_user uuid) returns boolean language plpgsql security definer set search_path='' as $$
+declare u uuid:=auth.uid();begin if u is null or p_other_user is null or p_other_user=u then raise exception 'Usuario no válido';end if;delete from public.user_blocks where blocker_id=u and blocked_id=p_other_user;return found;end $$;
+revoke all on function public.unblock_platform_user(uuid) from public,anon;grant execute on function public.unblock_platform_user(uuid) to authenticated;
