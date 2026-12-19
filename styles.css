@@ -84,3 +84,34 @@
 #playerSearch,#gameFilter,#rankGame{margin:8px 8px 18px 0;min-width:190px}
 @media(max-width:850px){.main-nav a[aria-current="page"]{padding:12px 14px}.section-head{padding-top:12px}}
 @media(prefers-reduced-motion:reduce){.card,.player-card,.brand-mark{transition:none}.card:hover,.player-card:hover,.brand-mark:hover{transform:none}}
+
+
+/* Chat público de Comunidad */
+.community-chat{margin:24px 0 42px;padding:clamp(18px,3vw,30px);border-color:#1e527b;background:linear-gradient(145deg,#0e2039,#09172a)}
+.chat-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px}
+.chat-heading h2{margin:12px 0 5px;font-size:clamp(21px,3vw,28px)}
+.chat-heading p{margin:0;color:var(--muted);font-size:14px}
+.chat-live{flex:0 0 auto;color:#57e0ad;font-size:11px;font-weight:900;letter-spacing:.12em;border:1px solid #57e0ad66;background:#57e0ad12;border-radius:99px;padding:6px 10px}
+.chat-messages{height:clamp(260px,45vh,480px);overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:14px;background:#050e1c;border:1px solid #1e3556;border-radius:13px;scroll-behavior:smooth}
+.chat-message{padding:12px 14px;border:1px solid #203b5d;border-radius:12px;background:linear-gradient(120deg,#102342,#0b192d);overflow-wrap:anywhere}
+.chat-message-meta{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.chat-message-meta strong{color:var(--cyan);font-size:13px}
+.chat-message-meta time{color:#8194ad;font-size:11px;white-space:nowrap}
+.chat-message p{margin:7px 0 0;color:#e5edf8;white-space:pre-wrap;line-height:1.55}
+.chat-empty{margin:auto;color:var(--muted);text-align:center}
+.chat-form{display:grid;gap:10px;margin-top:16px}
+.chat-form label{font-weight:800;font-size:13px}
+.chat-form textarea{width:100%;resize:vertical;min-height:80px;background:#071326;color:white;border:1px solid #294263;border-radius:10px;padding:13px;font:inherit}
+.chat-form-footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.chat-form-footer .btn{width:auto;margin:0}
+.chat-notice{margin:14px 0 0;color:var(--muted);font-size:13px}
+.chat-notice a{color:var(--cyan);font-weight:900;text-decoration:underline}
+.community-interest{margin-top:36px}
+.community-interest h2{font-size:24px}
+.auth-choice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:24px 0}
+.auth-choice-card{min-height:130px;padding:22px;text-align:left;display:flex;flex-direction:column;justify-content:center;gap:9px;background:linear-gradient(145deg,#102747,#0a172b);border:1px solid #245078;border-radius:16px;color:var(--white);cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s}
+.auth-choice-card strong{font-size:17px}
+.auth-choice-card span{font-size:13px;color:var(--muted);line-height:1.5}
+.auth-choice-card:hover,.auth-choice-card:focus-visible{transform:translateY(-3px);border-color:var(--cyan);box-shadow:0 12px 30px #00d5ff16;outline:none}
+.auth-back{width:auto;justify-self:start}
+@media(max-width:600px){.auth-choice{grid-template-columns:1fr}.chat-heading{align-items:center}.chat-message-meta{align-items:flex-start;flex-direction:column;gap:3px}.chat-form-footer{align-items:stretch;flex-direction:column}.chat-form-footer .btn{width:100%}}
