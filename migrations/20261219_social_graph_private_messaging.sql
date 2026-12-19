@@ -43,3 +43,49 @@ elsif tg_table_name='direct_messages' then insert into public.notifications(user
 revoke all on function public.notify_social_events() from public,anon,authenticated;
 drop trigger if exists trg_notify_friend_request on public.friend_requests;create trigger trg_notify_friend_request after insert on public.friend_requests for each row execute function public.notify_social_events();
 drop trigger if exists trg_notify_direct_message on public.direct_messages;create trigger trg_notify_direct_message after insert on public.direct_messages for each row execute function public.notify_social_events();
+
+
+-- Tournament capacity and result integrity are enforced in PostgreSQL, not just in the browser.
+create index if not exists tournament_entries_capacity_idx on public.tournament_entries(tournament_id,status);
+create index if not exists matches_tournament_schedule_idx on public.matches(tournament_id,scheduled_at);
+create or replace function public.guard_tournament_entry() returns trigger language plpgsql security definer set search_path='' as $$
+declare t public.tournaments%rowtype; n integer;
+begin
+ if new.status in('pending','approved') then
+  perform pg_advisory_xact_lock(hashtextextended(new.tournament_id::text,0));
+  select * into t from public.tournaments where id=new.tournament_id for update;
+  if not found or t.status<>'open' then raise exception 'Las inscripciones de este torneo no están abiertas';end if;
+  select count(*) into n from public.tournament_entries te where te.tournament_id=new.tournament_id and te.status in('pending','approved') and (tg_op='INSERT' or te.id<>new.id);
+  if t.max_teams is not null and n>=t.max_teams then raise exception 'El torneo alcanzó su cupo máximo';end if;
+ end if;return new;
+end $$;
+revoke all on function public.guard_tournament_entry() from public,anon,authenticated;
+drop trigger if exists trg_guard_tournament_entry on public.tournament_entries;
+create trigger trg_guard_tournament_entry before insert or update of status,tournament_id on public.tournament_entries for each row execute function public.guard_tournament_entry();
+create or replace function public.guard_match_participants() returns trigger language plpgsql security definer set search_path='' as $$
+declare a boolean;b boolean;
+begin
+ if new.team_a=new.team_b then raise exception 'Un enfrentamiento requiere dos equipos distintos';end if;
+ select exists(select 1 from public.tournament_entries e where e.tournament_id=new.tournament_id and e.team_id=new.team_a and e.status='approved') into a;
+ select exists(select 1 from public.tournament_entries e where e.tournament_id=new.tournament_id and e.team_id=new.team_b and e.status='approved') into b;
+ if not a or not b then raise exception 'Ambos equipos deben tener inscripción aprobada en este torneo';end if;
+ return new;
+end $$;
+revoke all on function public.guard_match_participants() from public,anon,authenticated;
+drop trigger if exists trg_guard_match_participants on public.matches;
+create trigger trg_guard_match_participants before insert or update of tournament_id,team_a,team_b on public.matches for each row execute function public.guard_match_participants();
+create or replace function public.guard_match_result() returns trigger language plpgsql security definer set search_path='' as $$
+declare m public.matches%rowtype;
+begin
+ if new.team_a_score<0 or new.team_b_score<0 then raise exception 'Los marcadores no pueden ser negativos';end if;
+ select * into m from public.matches where id=new.match_id;
+ if not found then raise exception 'Partido no encontrado';end if;
+ if new.team_a_score=new.team_b_score then
+  if new.winner_team_id is not null then raise exception 'Un empate no puede tener equipo ganador';end if;
+ elsif new.winner_team_id is distinct from case when new.team_a_score>new.team_b_score then m.team_a else m.team_b end then
+  raise exception 'El ganador no coincide con el marcador registrado';
+ end if;return new;
+end $$;
+revoke all on function public.guard_match_result() from public,anon,authenticated;
+drop trigger if exists trg_guard_match_result on public.match_results;
+create trigger trg_guard_match_result before insert or update on public.match_results for each row execute function public.guard_match_result();
