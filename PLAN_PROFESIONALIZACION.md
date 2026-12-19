@@ -78,16 +78,16 @@ Una función solo se considera lista cuando tiene interfaz, lógica real, permis
 - Permisos por rol: owner, admin, moderator y tournament_operator; el rol admin existente conserva permisos completos. Moderadores no pueden consultar perfiles privados ni datos de contacto de interesados.
 - Optimización de base preparada y probada en transacción: 14 índices para claves foráneas faltantes, cero solapamientos de políticas permisivas y cero campos de políticas con auth.uid() sin inicialización por sentencia.
 - Competición: cupos y estado de inscripción verificados en PostgreSQL, validación de equipos participantes, validación de marcadores, historial de resultados y notificaciones de eventos.
-- Migración social/administrativa ejecutada en una transacción de prueba con ROLLBACK: sintaxis y creación de objetos validada sin modificar la base de datos de producción.
+- Migración social/administrativa aplicada en producción y verificada: 9 tablas creadas, 8 triggers esperados, 14 índices FK iniciales y 12 índices adicionales; cero FK sin índice, cero grupos de políticas permisivas solapadas y cero funciones trigger expuestas a anon/authenticated.
 
 ## Seguridad observada en producción
 - Los seis avisos de funciones trigger `SECURITY DEFINER` ejecutables por `anon`/`authenticated` desaparecieron después de aplicar `revoke_trigger_rpc_execution`.
-- El único aviso de seguridad restante detectado por Supabase es la protección de contraseñas filtradas desactivada en Auth; requiere activación desde el panel.
+- Supabase mantiene avisos sobre siete RPC SECURITY DEFINER intencionales para acciones sociales/reportes; sus funciones validan auth.uid(), pertenencia o permisos antes de actuar. También permanece el aviso de protección de contraseñas filtradas desactivada, función no disponible en el plan Free confirmado.
 
 ## Bloqueos previos al lanzamiento
-- Aplicar la migración final a Supabase en una ventana coordinada con la publicación.
+- Ejecutar pruebas manuales con cuentas separadas: visitante, jugador, capitán, moderador, operador de torneo y administrador.
 - Probar con cuentas separadas: visitante, jugador, capitán, moderador, operador de torneo y administrador.
-- Activar protección de contraseñas filtradas desde la configuración de Supabase Auth.
+- Registrar la limitación de protección de contraseñas filtradas del plan Free; no se hará upgrade ni gasto sin autorización.
 - Completar y revisar jurídicamente los datos del responsable, privacidad, condiciones y reglas de cada torneo.
 - Confirmar el canal de soporte, política de edad y proceso de apelación.
 - Verificar GitHub Pages y los flujos reales desde navegador móvil y escritorio.
