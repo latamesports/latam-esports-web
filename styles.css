@@ -158,3 +158,6 @@
 .profile-identity:hover{transform:translateY(-2px)}
 .profile-form-section select[name="play_style"]{min-height:46px}
 @media(prefers-reduced-motion:reduce){.profile-identity{transition:none}}
+
+/* Redes y datos competitivos en las tarjetas públicas de jugadores */
+.player-socials{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.player-social-link{display:inline-flex;align-items:center;padding:7px 11px;border:1px solid #245078;border-radius:9px;color:var(--cyan);font-size:13px;font-weight:800}.player-social-link:hover{background:#0c2947;border-color:var(--cyan)}.player-competitive-meta{color:var(--muted);font-size:13px;margin:10px 0 0}
