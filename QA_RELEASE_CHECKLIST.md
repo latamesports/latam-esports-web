@@ -15,8 +15,11 @@ Este checklist se debe completar antes de fusionar la rama de profesionalizació
 - [ ] Sesión persistente al navegar entre páginas.
 - [ ] Edición de gamer tag, biografía, juegos, país, plataforma y enlaces.
 - [ ] Subida de avatar y portada; validar tipo, tamaño, ruta y permisos de Storage.
-- [ ] Probar cada preferencia de privacidad desde otra cuenta.
-- [ ] Confirmar que datos reales, correo, UUID y detalles privados no aparecen en directorios públicos.
+- [x] Nuevos perfiles privados por defecto; preferencias de visibilidad editables y país vacío por defecto.
+- [x] El directorio público excluye perfiles privados o que ocultan su gamer tag; país, juegos/plataforma y estadísticas respetan sus controles.
+- [x] Prueba transaccional reversible: perfil privado desaparece del directorio y campos desactivados no se exponen; cambios de prueba revertidos.
+- [ ] Probar registro y cada preferencia de privacidad desde una segunda cuenta real.
+- [ ] Confirmar desde una sesión visitante que correo, UUID, ID de juego y otros detalles privados no aparecen.
 
 ## 3. Equipos
 - [ ] Crear equipo y validar cooldown.
@@ -74,7 +77,7 @@ Este checklist se debe completar antes de fusionar la rama de profesionalizació
 
 ## 9. Publicación única
 - [x] Migración Supabase aplicada y verificada: tablas, triggers, permisos y políticas; auditoría con cero FK sin índice, cero solapamientos de políticas y cero funciones trigger expuestas.
-- [x] CI de GitHub aprobado en la cabeza verificada (la última edición vuelve a disparar el workflow).
+- [ ] CI de GitHub aprobado en el último commit de la rama (pendiente de resultado).
 - [ ] Pruebas manuales de todos los roles aprobadas.
 - [ ] Revisión final del diff y confirmación de que no se sobrescribieron sistemas previos.
 - [ ] Fusionar una sola vez a `main`.
