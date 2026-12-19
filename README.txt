@@ -7,7 +7,7 @@ ACTIVACIÓN OBLIGATORIA:
 2. En la ventana de lanzamiento, ejecutar una sola vez migrations/20261219_social_graph_private_messaging.sql. La migración está preparada para validarse; no se ha aplicado aún al proyecto de producción.
 3. Authentication > URL Configuration: Site URL https://latamesports.github.io y añadir el dominio como Redirect URL.
 4. Crear una cuenta propia en Perfil y copiar su UUID desde Authentication > Users.
-5. En SQL Editor ejecutar: INSERT INTO public.admin_users(user_id,role) VALUES('UUID_DE_TU_CUENTA','owner');
+5. En SQL Editor ejecutar: INSERT INTO public.admin_users(user_id,role) VALUES('UUID_DE_TU_CUENTA','owner') ON CONFLICT (user_id) DO UPDATE SET role=EXCLUDED.role;
 6. Probar RLS con cuentas separadas de jugador y administrador antes de abrir al público.
 
 La clave publishable es pública por diseño; nunca publicar service_role/secret keys. El sitio no modifica la app móvil. La política de privacidad es un borrador que debe completarse con los datos legales del responsable y revisarse antes de uso real.
