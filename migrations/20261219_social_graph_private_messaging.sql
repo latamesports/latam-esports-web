@@ -82,7 +82,7 @@ begin
  if not found then raise exception 'Partido no encontrado';end if;
  if new.team_a_score=new.team_b_score then
   if new.winner_team_id is not null then raise exception 'Un empate no puede tener equipo ganador';end if;
- elsif new.winner_team_id is distinct from case when new.team_a_score>new.team_b_score then m.team_a else m.team_b end then
+ elsif new.winner_team_id is distinct from (case when new.team_a_score>new.team_b_score then m.team_a else m.team_b end) then
   raise exception 'El ganador no coincide con el marcador registrado';
  end if;return new;
 end $$;
