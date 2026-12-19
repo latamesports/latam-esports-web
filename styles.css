@@ -254,3 +254,5 @@ body[data-page="equipos"] #myTeams>.team-extra{margin:12px 0}
 .legal-document{padding:clamp(18px,4vw,36px);max-width:900px;margin:auto}.legal-document h2{margin-top:28px;color:#d9f2ff}.legal-document p{line-height:1.75;color:#c0cfe0}
 
 .home-hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:26px 0 42px}.home-feature-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;text-align:left}.home-feature-grid .card{padding:22px}.home-feature-grid .card h3{font-size:18px}.home-feature-grid .card a{color:var(--cyan);font-weight:800}.home-independence{text-align:center;margin:30px auto 0;color:var(--muted);font-size:12px}@media(max-width:850px){.home-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.home-feature-grid{grid-template-columns:1fr}.home-hero-actions .btn{width:100%;text-align:center}}
+
+.global-message{min-height:1.3em;text-align:center;color:#a9bfd6;font-size:13px;margin:18px auto;max-width:900px}.global-message:empty{display:none}
