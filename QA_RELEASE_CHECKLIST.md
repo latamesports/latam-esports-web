@@ -77,7 +77,7 @@ Este checklist se debe completar antes de fusionar la rama de profesionalizació
 
 ## 9. Publicación única
 - [x] Migración Supabase aplicada y verificada: tablas, triggers, permisos y políticas; auditoría con cero FK sin índice, cero solapamientos de políticas y cero funciones trigger expuestas.
-- [ ] CI de GitHub aprobado en el último commit de la rama (pendiente de resultado).
+- [x] CI de GitHub aprobado en el commit `a922b7774065f0c528bd2719831dbeef3cf01fba`; cualquier cambio posterior vuelve a ejecutar el workflow.
 - [ ] Pruebas manuales de todos los roles aprobadas.
 - [ ] Revisión final del diff y confirmación de que no se sobrescribieron sistemas previos.
 - [ ] Fusionar una sola vez a `main`.
