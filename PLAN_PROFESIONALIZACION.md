@@ -75,7 +75,8 @@ Una función solo se considera lista cuando tiene interfaz, lógica real, permis
 - Sistema visual ampliado para escritorio y móvil; portada renovada, favicon, metadatos y página de condiciones de uso.
 - Centro social: página Amigos, solicitudes, aceptar/rechazar/cancelar, lista de amistades, eliminar/bloquear/desbloquear y mensajes privados en tiempo real al abrir una conversación.
 - Moderación: reportes de jugadores, cola administrativa y registro de decisiones.
-- Permisos por rol: owner, admin, moderator y tournament_operator; el rol admin existente conserva permisos completos. No se modificaron las asignaciones actuales de admin_users.
+- Permisos por rol: owner, admin, moderator y tournament_operator; el rol admin existente conserva permisos completos. Moderadores no pueden consultar perfiles privados ni datos de contacto de interesados.
+- Optimización de base preparada: índices para 14 claves foráneas sin índice, consolidación de políticas RLS y cacheo de auth.uid() por sentencia.
 - Competición: cupos y estado de inscripción verificados en PostgreSQL, validación de equipos participantes, validación de marcadores, historial de resultados y notificaciones de eventos.
 - Migración social/administrativa ejecutada en una transacción de prueba con ROLLBACK: sintaxis y creación de objetos validada sin modificar la base de datos de producción.
 
