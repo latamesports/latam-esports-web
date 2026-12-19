@@ -17,7 +17,7 @@ Este documento define la evolución de la plataforma existente. No se deben dupl
 - Torneos, solicitudes de inscripción, partidos, resultados, noticias y rankings.
 - Centro de mando con acceso restringido a cuentas registradas como administradores.
 
-## Etapa 0 — Integridad y seguridad (en curso)
+## Etapa 0 — Integridad y seguridad (preparación en rama; pendiente de aplicar y probar)
 - Corregir restricciones y estados que impidan operaciones reales.
 - Revisar todas las políticas RLS y permisos de tablas/vistas.
 - Evitar que el frontend decida roles o resultados sin validación en base de datos.
@@ -25,7 +25,7 @@ Este documento define la evolución de la plataforma existente. No se deben dupl
 - Probar flujos con cuenta visitante, jugador, capitán y administrador.
 - Mantener migraciones SQL versionadas y reproducibles.
 
-## Etapa 1 — Experiencia de jugador
+## Etapa 1 — Experiencia de jugador (interfaz y migración preparadas; pruebas reales pendientes)
 - Solicitudes de amistad con aceptar, rechazar, cancelar, eliminar amistad y bloquear jugadores (implementación preparada; pruebas pendientes).
 - Mensajes privados entre amistades aceptadas, con bloqueo y políticas de lectura (implementación preparada; pruebas pendientes).
 - Centro de notificaciones con eventos de equipo, amistades, mensajes y torneos.
@@ -33,7 +33,7 @@ Este documento define la evolución de la plataforma existente. No se deben dupl
 - Logros verificables y perfil competitivo con historial.
 - Preferencias de privacidad y controles de cuenta claros.
 
-## Etapa 2 — Operación competitiva
+## Etapa 2 — Operación competitiva (controles de base de datos preparados; pruebas de torneo pendientes)
 - Fichas completas de torneos: fechas, formato, reglamento, cupos, requisitos y estado.
 - Inscripción guiada; validación de elegibilidad y cupos en base de datos.
 - Gestión de participantes, reservas y lista de espera.
@@ -42,7 +42,7 @@ Este documento define la evolución de la plataforma existente. No se deben dupl
 - Historial de cambios y clasificación calculada desde resultados validados.
 - Publicación clara de reglas, sanciones, desempates y reclamaciones.
 
-## Etapa 3 — Administración de la organización
+## Etapa 3 — Administración de la organización (permisos y cola de moderación preparados; asignación de roles y pruebas pendientes)
 - Roles diferenciados: propietario, administrador, moderador y operador de torneo.
 - Panel con métricas útiles y filtros, no solo contadores.
 - Cola de reportes y decisiones de moderación auditables.
@@ -50,7 +50,7 @@ Este documento define la evolución de la plataforma existente. No se deben dupl
 - Registro de auditoría no editable por usuarios normales.
 - Procedimientos de soporte, reclamaciones y apelaciones.
 
-## Etapa 4 — Confianza y presencia institucional
+## Etapa 4 — Confianza y presencia institucional (páginas base preparadas; completar datos legales y canales reales)
 - Términos de uso, reglamento general y política de privacidad completos.
 - Identificación y canales reales del responsable del tratamiento de datos.
 - Consentimientos y reglas de edad apropiados para cada competición.
@@ -58,7 +58,7 @@ Este documento define la evolución de la plataforma existente. No se deben dupl
 - Correo de dominio, canal formal de soporte y página de estado/avisos.
 - Transparencia sobre independencia y ausencia de afiliación no autorizada.
 
-## Etapa 5 — Preparación para producción
+## Etapa 5 — Preparación para producción (pendiente de pruebas integrales y publicación)
 - Pruebas automatizadas de flujos críticos y pruebas manuales por rol.
 - Revisión de seguridad, RLS, almacenamiento, sesiones y exposición de datos.
 - Límites anti-spam, moderación y protección contra abuso.
@@ -68,3 +68,20 @@ Este documento define la evolución de la plataforma existente. No se deben dupl
 
 ## Criterio de finalización
 Una función solo se considera lista cuando tiene interfaz, lógica real, permisos correctos, estados de error y éxito, pruebas y documentación. Los requisitos legales, autorizaciones externas y verificaciones de identidad no se deben inventar ni simular.
+
+
+## Trabajo preparado en la rama release/profesionalizacion-integral
+- Sistema visual ampliado para escritorio y móvil; portada renovada, favicon, metadatos y página de condiciones de uso.
+- Centro social: página Amigos, solicitudes, aceptar/rechazar/cancelar, lista de amistades, eliminar/bloquear/desbloquear y mensajes privados en tiempo real al abrir una conversación.
+- Moderación: reportes de jugadores, cola administrativa y registro de decisiones.
+- Permisos por rol: owner, admin, moderator y tournament_operator; el rol admin existente conserva permisos completos. No se modificaron las asignaciones actuales de admin_users.
+- Competición: cupos y estado de inscripción verificados en PostgreSQL, validación de equipos participantes, validación de marcadores, historial de resultados y notificaciones de eventos.
+- Migración social/administrativa ejecutada en una transacción de prueba con ROLLBACK: sintaxis y creación de objetos validada sin modificar la base de datos de producción.
+
+## Bloqueos previos al lanzamiento
+- Aplicar la migración final a Supabase en una ventana coordinada con la publicación.
+- Probar con cuentas separadas: visitante, jugador, capitán, moderador, operador de torneo y administrador.
+- Activar protección de contraseñas filtradas desde la configuración de Supabase Auth.
+- Completar y revisar jurídicamente los datos del responsable, privacidad, condiciones y reglas de cada torneo.
+- Confirmar el canal de soporte, política de edad y proceso de apelación.
+- Verificar GitHub Pages y los flujos reales desde navegador móvil y escritorio.
