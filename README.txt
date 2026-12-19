@@ -12,7 +12,7 @@ ACTIVACIÓN OBLIGATORIA:
 7. Para asignar personal, insertar/actualizar su UUID en `admin_users` con uno de estos roles: `owner`, `admin`, `moderator` o `tournament_operator`. No compartir UUID ni credenciales.
 8. Probar RLS con cuentas separadas de jugador, capitán, moderador, operador de torneo y administrador antes de abrir al público.
 
-La clave publishable es pública por diseño; nunca publicar service_role/secret keys. El sitio no modifica la app móvil. La política de privacidad y las condiciones aún requieren completar la identidad pública del responsable del tratamiento y un canal de contacto verificable antes de abrir registros/torneos al público.
+La clave publishable es pública por diseño; nunca publicar service_role/secret keys. El sitio no modifica la app móvil. Los datos públicos proporcionados para la política y condiciones son: nombre público LATAM ESPORTS, correo latamesports5@gmail.com, ubicación Colombia y edad mínima de 16 años para cuentas y torneos. Sigue pendiente identificar a la persona natural o jurídica que asume legalmente el tratamiento de datos y validar el procedimiento de autorización para participantes de 16 y 17 años antes de abrir registros/torneos al público.
 
 
-Lanzamiento integral en preparación: la rama release/profesionalizacion-integral contiene cambios de web aún no publicados. La base Supabase ya recibió las migraciones sociales y de seguridad. Faltan pruebas manuales con cuentas separadas, completar los datos legales de privacidad y confirmar GitHub Pages después de fusionar.
+Lanzamiento integral en preparación: la rama release/profesionalizacion-integral contiene cambios de web aún no publicados. La base Supabase ya recibió las migraciones sociales y de seguridad. Faltan pruebas manuales con cuentas separadas, completar la identificación legal del responsable del tratamiento y confirmar GitHub Pages después de fusionar.
