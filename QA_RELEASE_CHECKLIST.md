@@ -18,6 +18,8 @@ Este checklist se debe completar antes de fusionar la rama de profesionalizació
 - [x] Nuevos perfiles privados por defecto; preferencias de visibilidad editables y país vacío por defecto.
 - [x] El directorio público excluye perfiles privados o que ocultan su gamer tag; país, juegos/plataforma y estadísticas respetan sus controles.
 - [x] Prueba transaccional reversible: perfil privado desaparece del directorio y campos desactivados no se exponen; cambios de prueba revertidos.
+- [x] Bucket de avatares/portadas configurado como privado; la lectura pública requiere que el perfil esté en el directorio autorizado y se entregan URLs firmadas.
+- [ ] Probar subida propia, visualización pública autorizada y rechazo de lectura de imágenes de perfiles privados con cuentas separadas.
 - [ ] Probar registro y cada preferencia de privacidad desde una segunda cuenta real.
 - [ ] Confirmar desde una sesión visitante que correo, UUID, ID de juego y otros detalles privados no aparecen.
 
