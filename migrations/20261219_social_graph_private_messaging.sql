@@ -20,7 +20,7 @@ if exists(select 1 from public.platform_reports r where r.reporter_id=u and r.ta
 insert into public.platform_reports(reporter_id,target_type,target_id,reason,details) values(u,p_target_type,p_target_id,trim(p_reason),nullif(trim(coalesce(p_details,'')),'')) returning id into v;return v;end $$;
 create or replace function public.resolve_platform_report(p_report_id uuid,p_status text,p_note text default '') returns boolean language plpgsql security definer set search_path='' as $$
 declare u uuid:=auth.uid();r public.platform_reports%rowtype;begin
-if u is null or not exists(select 1 from public.admin_users a where a.user_id=u) then raise exception 'No autorizado';end if;
+if u is null or not private.has_admin_permission('moderation.manage') then raise exception 'No autorizado';end if;
 if p_status not in('reviewed','dismissed','actioned') or length(coalesce(p_note,''))>1000 then raise exception 'Estado no válido';end if;
 select * into r from public.platform_reports where id=p_report_id for update;if not found then raise exception 'Reporte no encontrado';end if;
 update public.platform_reports set status=p_status,resolved_at=now(),resolved_by=u,resolution_note=nullif(trim(coalesce(p_note,'')),'') where id=p_report_id;
