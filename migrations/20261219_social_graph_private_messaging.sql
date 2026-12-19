@@ -213,3 +213,39 @@ drop policy if exists platform_reports_own_read on public.platform_reports;
 create policy platform_reports_own_read on public.platform_reports for select to authenticated using(reporter_id=(select auth.uid()) or private.has_admin_permission('moderation.manage'));
 drop policy if exists admin_action_log_admin_read on public.admin_action_log;
 create policy admin_action_log_admin_read on public.admin_action_log for select to authenticated using(private.has_admin_permission('moderation.manage'));
+
+
+-- Force reports through the validated RPC and apply server-side anti-spam limits.
+revoke insert on public.platform_reports from authenticated;
+drop policy if exists platform_reports_own_insert on public.platform_reports;
+create or replace function public.guard_friend_request_rate() returns trigger language plpgsql security definer set search_path='' as $$
+declare n integer;
+begin
+ perform pg_advisory_xact_lock(hashtextextended(new.requester_id::text,0));
+ select count(*) into n from public.friend_requests f where f.requester_id=new.requester_id and f.created_at>now()-interval '24 hours';
+ if n>=30 then raise exception 'Has alcanzado el límite diario de solicitudes de amistad';end if;return new;
+end $$;
+revoke all on function public.guard_friend_request_rate() from public,anon,authenticated;
+drop trigger if exists trg_friend_request_rate on public.friend_requests;
+create trigger trg_friend_request_rate before insert on public.friend_requests for each row execute function public.guard_friend_request_rate();
+create or replace function public.guard_direct_message_rate() returns trigger language plpgsql security definer set search_path='' as $$
+declare n integer;
+begin
+ perform pg_advisory_xact_lock(hashtextextended(new.sender_id::text,0));
+ select count(*) into n from public.direct_messages m where m.sender_id=new.sender_id and m.created_at>now()-interval '60 seconds';
+ if n>=20 then raise exception 'Espera un momento antes de enviar más mensajes';end if;return new;
+end $$;
+revoke all on function public.guard_direct_message_rate() from public,anon,authenticated;
+drop trigger if exists trg_direct_message_rate on public.direct_messages;
+create trigger trg_direct_message_rate before insert on public.direct_messages for each row execute function public.guard_direct_message_rate();
+create or replace function public.guard_community_message_rate() returns trigger language plpgsql security definer set search_path='' as $$
+declare n integer;
+begin
+ if new.user_id is null then raise exception 'Inicia sesión para publicar';end if;
+ perform pg_advisory_xact_lock(hashtextextended(new.user_id::text,0));
+ select count(*) into n from public.community_messages m where m.user_id=new.user_id and m.created_at>now()-interval '60 seconds';
+ if n>=6 then raise exception 'Espera un momento antes de enviar otro mensaje';end if;return new;
+end $$;
+revoke all on function public.guard_community_message_rate() from public,anon,authenticated;
+drop trigger if exists trg_community_message_rate on public.community_messages;
+create trigger trg_community_message_rate before insert on public.community_messages for each row execute function public.guard_community_message_rate();
