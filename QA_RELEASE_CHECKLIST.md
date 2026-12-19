@@ -66,7 +66,7 @@ Este checklist se debe completar antes de fusionar la rama de profesionalizació
 - [ ] Completar datos reales del responsable del tratamiento y canal de atención.
 - [ ] Revisar jurídicamente política de privacidad, condiciones y reglamentos.
 - [ ] Definir edad mínima y condiciones por evento.
-- [ ] Activar protección de contraseñas filtradas en Supabase Auth.
+- [ ] Revisar la protección de contraseñas filtradas en Supabase Auth. Supabase indica que esta función está disponible en planes Pro y superiores; si el proyecto está en Free, registrar la limitación y decidir conscientemente si se mantiene el plan o se actualiza antes del lanzamiento. No asumir que el ajuste estará disponible.
 - [ ] Confirmar autorizaciones de publishers cuando una actividad las requiera; no insinuar afiliación oficial sin documento verificable.
 - [ ] Definir proceso de reclamación/apelación y soporte.
 
