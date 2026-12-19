@@ -118,3 +118,44 @@ drop trigger if exists trg_notify_match_scheduled on public.matches;create trigg
 create or replace function public.unblock_platform_user(p_other_user uuid) returns boolean language plpgsql security definer set search_path='' as $$
 declare u uuid:=auth.uid();begin if u is null or p_other_user is null or p_other_user=u then raise exception 'Usuario no válido';end if;delete from public.user_blocks where blocker_id=u and blocked_id=p_other_user;return found;end $$;
 revoke all on function public.unblock_platform_user(uuid) from public,anon;grant execute on function public.unblock_platform_user(uuid) to authenticated;
+
+
+-- Immutable history of score submissions and corrections.
+create table if not exists public.match_result_history(
+ id uuid primary key default gen_random_uuid(),
+ match_id uuid not null references public.matches(id) on delete cascade,
+ changed_by uuid references auth.users(id) on delete set null,
+ action text not null check(action in('created','updated')),
+ old_result jsonb,
+ new_result jsonb not null,
+ created_at timestamptz not null default now()
+);
+create index if not exists match_result_history_match_created on public.match_result_history(match_id,created_at desc);
+alter table public.match_result_history enable row level security;
+revoke all on public.match_result_history from anon,authenticated;
+grant select on public.match_result_history to authenticated;
+drop policy if exists match_result_history_admin_read on public.match_result_history;
+create policy match_result_history_admin_read on public.match_result_history for select to authenticated using(exists(select 1 from public.admin_users a where a.user_id=(select auth.uid())));
+create or replace function public.audit_match_result() returns trigger language plpgsql security definer set search_path='' as $$
+begin
+ if tg_op='INSERT' then
+  insert into public.match_result_history(match_id,changed_by,action,new_result) values(new.match_id,new.validated_by,'created',to_jsonb(new));
+ else
+  insert into public.match_result_history(match_id,changed_by,action,old_result,new_result) values(new.match_id,new.validated_by,'updated',to_jsonb(old),to_jsonb(new));
+ end if;return new;
+end $$;
+revoke all on function public.audit_match_result() from public,anon,authenticated;
+drop trigger if exists trg_audit_match_result on public.match_results;
+create trigger trg_audit_match_result after insert or update on public.match_results for each row execute function public.audit_match_result();
+create or replace function public.notify_match_result() returns trigger language plpgsql security definer set search_path='' as $$
+declare m public.matches%rowtype;v_body text;
+begin
+ select * into m from public.matches where id=new.match_id;
+ v_body:='Resultado final: '||new.team_a_score::text||' - '||new.team_b_score::text||'.';
+ insert into public.notifications(user_id,type,title,body,href,entity_type,entity_id)
+ select distinct t.captain_id,'match_result','Resultado publicado',v_body,'torneos.html','match',m.id from public.teams t where t.id in(m.team_a,m.team_b) and t.captain_id is not null;
+ return new;
+end $$;
+revoke all on function public.notify_match_result() from public,anon,authenticated;
+drop trigger if exists trg_notify_match_result on public.match_results;
+create trigger trg_notify_match_result after insert or update on public.match_results for each row execute function public.notify_match_result();
