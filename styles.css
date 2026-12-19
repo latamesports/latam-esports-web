@@ -115,3 +115,36 @@
 .auth-choice-card:hover,.auth-choice-card:focus-visible{transform:translateY(-3px);border-color:var(--cyan);box-shadow:0 12px 30px #00d5ff16;outline:none}
 .auth-back{width:auto;justify-self:start}
 @media(max-width:600px){.auth-choice{grid-template-columns:1fr}.chat-heading{align-items:center}.chat-message-meta{align-items:flex-start;flex-direction:column;gap:3px}.chat-form-footer{align-items:stretch;flex-direction:column}.chat-form-footer .btn{width:100%}}
+
+
+/* Perfil gamer personalizable */
+.profile-editor{padding:0;overflow:hidden}
+.profile-cover{height:clamp(150px,30vw,260px);background:linear-gradient(120deg,#102b4e,#075477 55%,#0b1a32);background-size:cover;background-position:center;position:relative;border-bottom:1px solid #285275}
+.cover-label{position:absolute;right:16px;bottom:13px;padding:6px 10px;border-radius:99px;background:#061426cc;color:#b9d8ee;font-size:10px;font-weight:900;letter-spacing:.12em}
+.profile-identity{display:flex;align-items:center;gap:18px;padding:0 clamp(18px,4vw,32px);margin-top:-52px;position:relative}
+.profile-avatar{width:112px;height:112px;border-radius:50%;object-fit:cover;border:4px solid #0b1930;background:#10243d;box-shadow:0 8px 30px #0008}
+.profile-identity h2{margin:32px 0 4px;font-size:clamp(20px,4vw,28px)}
+.profile-identity p{margin:0;color:var(--muted);font-size:13px}
+.profile-private{margin:20px clamp(18px,4vw,32px) 0;padding:11px 13px;border:1px solid #294360;background:#09172a;border-radius:10px;color:#a9bdd3;font-size:13px}
+.profile-form{padding:20px clamp(18px,4vw,32px) 26px}
+.profile-form-section{display:grid;gap:12px;margin:0 0 22px;padding:18px;border:1px solid #234263;border-radius:14px;background:linear-gradient(145deg,#0d1c31,#0a1729)}
+.profile-form-section h3{margin:0 0 4px;color:#54dfff;font-size:16px}
+.profile-form-section label{display:grid;gap:7px}
+.profile-form-section input:not([type=checkbox]),.profile-form-section textarea,.profile-form-section select{width:100%;min-width:0}
+.profile-form-section input[type=file]{padding:12px;background:#071326;border:1px dashed #34729a;border-radius:10px}
+.profile-form-section small{margin-top:-7px;color:var(--muted);font-size:11px}
+.profile-form-section select[multiple]{min-height:100px}
+.profile-visibility{grid-template-columns:1fr 1fr}
+.profile-visibility h3,.profile-visibility p{grid-column:1/-1}
+.profile-visibility label{display:flex;align-items:center;gap:9px;font-size:13px}
+.profile-visibility input{accent-color:#08c8ef}
+.profile-save{width:100%;margin:4px 0 0}
+#profileSaveStatus{display:block;margin:10px 0 0}
+#logout{margin:0 24px 24px}
+.directory-player{padding:0;overflow:hidden}
+.directory-banner{height:72px;background:linear-gradient(120deg,#0c3152,#087c9c);background-size:cover;background-position:center}
+.directory-player-body{padding:14px}
+.directory-avatar{width:58px;height:58px;object-fit:cover;border-radius:50%;border:3px solid #10233f;margin-top:-42px;position:relative;background:#0d1d32}
+.directory-player h3{margin:10px 0 3px}
+.directory-player .directory-tag{font-size:12px;color:#56dfff;margin:0 0 7px}
+@media(max-width:560px){.profile-identity{gap:12px}.profile-avatar{width:88px;height:88px}.profile-identity h2{margin-top:30px}.profile-visibility{grid-template-columns:1fr}}
