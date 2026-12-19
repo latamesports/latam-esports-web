@@ -38,8 +38,15 @@ grant execute on function public.submit_platform_report(text,uuid,text,text),pub
 drop policy if exists dm_read on public.direct_messages;create policy dm_read on public.direct_messages for select to authenticated using(exists(select 1 from public.conversations c where c.id=conversation_id and (c.user_one=(select auth.uid()) or c.user_two=(select auth.uid())) and not exists(select 1 from public.user_blocks b where (b.blocker_id=c.user_one and b.blocked_id=c.user_two) or (b.blocker_id=c.user_two and b.blocked_id=c.user_one))));
 drop policy if exists conv_read on public.conversations;create policy conv_read on public.conversations for select to authenticated using((user_one=(select auth.uid()) or user_two=(select auth.uid())) and not exists(select 1 from public.user_blocks b where (b.blocker_id=user_one and b.blocked_id=user_two) or (b.blocker_id=user_two and b.blocked_id=user_one)));
 create or replace function public.notify_social_events() returns trigger language plpgsql security definer set search_path='' as $$
-begin if tg_table_name='friend_requests' and new.status='pending' then insert into public.notifications(user_id,actor_id,type,title,body,href,entity_type,entity_id) values(new.recipient_id,new.requester_id,'friend_request','Nueva solicitud de amistad','Tienes una nueva solicitud de amistad.','amigos.html','friend_request',new.id);
-elsif tg_table_name='direct_messages' then insert into public.notifications(user_id,actor_id,type,title,body,href,entity_type,entity_id) select case when c.user_one=new.sender_id then c.user_two else c.user_one end,new.sender_id,'direct_message','Nuevo mensaje privado','Tienes un nuevo mensaje.','amigos.html','conversation',c.id from public.conversations c where c.id=new.conversation_id;end if;return new;end $$;
+begin
+ if tg_table_name='friend_requests' then
+  if new.status='pending' then
+   insert into public.notifications(user_id,actor_id,type,title,body,href,entity_type,entity_id) values(new.recipient_id,new.requester_id,'friend_request','Nueva solicitud de amistad','Tienes una nueva solicitud de amistad.','amigos.html','friend_request',new.id);
+  end if;
+ elsif tg_table_name='direct_messages' then
+  insert into public.notifications(user_id,actor_id,type,title,body,href,entity_type,entity_id) select case when c.user_one=new.sender_id then c.user_two else c.user_one end,new.sender_id,'direct_message','Nuevo mensaje privado','Tienes un nuevo mensaje.','amigos.html','conversation',c.id from public.conversations c where c.id=new.conversation_id;
+ end if;return new;
+end $$;
 revoke all on function public.notify_social_events() from public,anon,authenticated;
 drop trigger if exists trg_notify_friend_request on public.friend_requests;create trigger trg_notify_friend_request after insert on public.friend_requests for each row execute function public.notify_social_events();
 drop trigger if exists trg_notify_direct_message on public.direct_messages;create trigger trg_notify_direct_message after insert on public.direct_messages for each row execute function public.notify_social_events();
@@ -94,10 +101,12 @@ create trigger trg_guard_match_result before insert or update on public.match_re
 create or replace function public.notify_tournament_events() returns trigger language plpgsql security definer set search_path='' as $$
 declare v_title text;v_body text;
 begin
- if tg_table_name='tournament_entries' and old.status is distinct from new.status and new.status in('approved','rejected') then
-  v_title:=case when new.status='approved' then 'Inscripción aprobada' else 'Inscripción rechazada' end;
-  v_body:=case when new.status='approved' then 'La inscripción de tu equipo fue aprobada.' else 'La inscripción de tu equipo fue rechazada.' end;
-  insert into public.notifications(user_id,type,title,body,href,entity_type,entity_id) values(new.submitted_by,'tournament_entry',v_title,v_body,'torneos.html','tournament_entry',new.id);
+ if tg_table_name='tournament_entries' then
+  if old.status is distinct from new.status and new.status in('approved','rejected') then
+   v_title:=case when new.status='approved' then 'Inscripción aprobada' else 'Inscripción rechazada' end;
+   v_body:=case when new.status='approved' then 'La inscripción de tu equipo fue aprobada.' else 'La inscripción de tu equipo fue rechazada.' end;
+   insert into public.notifications(user_id,type,title,body,href,entity_type,entity_id) values(new.submitted_by,'tournament_entry',v_title,v_body,'torneos.html','tournament_entry',new.id);
+  end if;
  elsif tg_table_name='matches' then
   insert into public.notifications(user_id,type,title,body,href,entity_type,entity_id) select distinct t.captain_id,'match_scheduled','Partido programado','Tu equipo tiene un enfrentamiento programado.','torneos.html','match',new.id from public.teams t where t.id in(new.team_a,new.team_b) and t.captain_id is not null;
  end if;return new;
