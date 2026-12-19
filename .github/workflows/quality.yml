@@ -1,0 +1,47 @@
+name: LATAM ESPORTS quality checks
+
+on:
+  push:
+    branches:
+      - "**"
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  static-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: node --check platform.js
+      - name: Check page routes and local links
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const files = fs.readdirSync('.').filter(name => name.endsWith('.html'));
+          const js = fs.readFileSync('platform.js', 'utf8');
+          const errors = [];
+          for (const file of files) {
+            const html = fs.readFileSync(file, 'utf8');
+            const page = html.match(/data-page="([^"]+)"/)?.[1];
+            if (page && !js.includes(page + ':')) errors.push(file + ': missing route ' + page);
+            for (const match of html.matchAll(/href="([^"]+\.html(?:[?#][^"]*)?)"/g)) {
+              const target = match[1].split(/[?#]/)[0];
+              if (!target.startsWith('http') && !fs.existsSync(target)) errors.push(file + ': missing local page ' + target);
+            }
+          }
+          if (errors.length) {
+            console.error(errors.join('\n'));
+            process.exit(1);
+          }
+          console.log('Validated ' + files.length + ' HTML pages and local links.');
+          NODE
