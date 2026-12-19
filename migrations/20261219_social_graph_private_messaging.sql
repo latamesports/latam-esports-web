@@ -208,7 +208,7 @@ create policy news_admin_write on public.news for all to authenticated using(pri
 drop policy if exists community_interest_admin_read on public.community_interest;
 create policy community_interest_admin_read on public.community_interest for select to authenticated using(private.has_admin_permission('community.manage'));
 drop policy if exists profiles_admin_read on public.profiles;
-create policy profiles_admin_read on public.profiles for select to authenticated using(private.has_admin_permission('community.manage'));
+create policy profiles_admin_read on public.profiles for select to authenticated using(private.has_admin_permission('profiles.view'));
 drop policy if exists platform_reports_own_read on public.platform_reports;
 create policy platform_reports_own_read on public.platform_reports for select to authenticated using(reporter_id=(select auth.uid()) or private.has_admin_permission('moderation.manage'));
 drop policy if exists admin_action_log_admin_read on public.admin_action_log;
