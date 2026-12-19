@@ -159,3 +159,57 @@ end $$;
 revoke all on function public.notify_match_result() from public,anon,authenticated;
 drop trigger if exists trg_notify_match_result on public.match_results;
 create trigger trg_notify_match_result after insert or update on public.match_results for each row execute function public.notify_match_result();
+
+
+-- Granular staff permissions. Existing role=admin keeps its current full operational access.
+create schema if not exists private;
+revoke all on schema private from public,anon,authenticated;
+grant usage on schema private to authenticated;
+create table if not exists public.admin_role_permissions(
+ role text not null,
+ permission text not null,
+ primary key(role,permission)
+);
+alter table public.admin_role_permissions enable row level security;
+revoke all on public.admin_role_permissions from public,anon,authenticated;
+insert into public.admin_role_permissions(role,permission) values
+ ('owner','*'),('admin','*'),
+ ('moderator','moderation.manage'),('moderator','community.manage'),
+ ('tournament_operator','tournaments.manage'),('tournament_operator','results.manage')
+on conflict do nothing;
+create or replace function private.has_admin_permission(p_permission text) returns boolean
+language sql stable security definer set search_path='' as $$
+ select exists(
+  select 1 from public.admin_users a
+  join public.admin_role_permissions rp on rp.role=a.role
+  where a.user_id=(select auth.uid()) and (rp.permission='*' or rp.permission=p_permission)
+ )
+$$;
+revoke all on function private.has_admin_permission(text) from public,anon;
+grant execute on function private.has_admin_permission(text) to authenticated;
+drop policy if exists "Admins can manage teams" on public.teams;
+create policy "Admins can manage teams" on public.teams for all to authenticated using(private.has_admin_permission('teams.manage')) with check(private.has_admin_permission('teams.manage'));
+drop policy if exists "Admins can manage tournaments" on public.tournaments;
+create policy "Admins can manage tournaments" on public.tournaments for all to authenticated using(private.has_admin_permission('tournaments.manage')) with check(private.has_admin_permission('tournaments.manage'));
+drop policy if exists "Admins can manage registrations" on public.tournament_registrations;
+create policy "Admins can manage registrations" on public.tournament_registrations for all to authenticated using(private.has_admin_permission('tournaments.manage')) with check(private.has_admin_permission('tournaments.manage'));
+drop policy if exists tournament_entries_admin_delete on public.tournament_entries;
+create policy tournament_entries_admin_delete on public.tournament_entries for delete to authenticated using(private.has_admin_permission('tournaments.manage'));
+drop policy if exists tournament_entries_admin_update on public.tournament_entries;
+create policy tournament_entries_admin_update on public.tournament_entries for update to authenticated using(private.has_admin_permission('tournaments.manage')) with check(private.has_admin_permission('tournaments.manage'));
+drop policy if exists matches_admin_write on public.matches;
+create policy matches_admin_write on public.matches for all to authenticated using(private.has_admin_permission('results.manage')) with check(private.has_admin_permission('results.manage'));
+drop policy if exists match_results_admin_write on public.match_results;
+create policy match_results_admin_write on public.match_results for all to authenticated using(private.has_admin_permission('results.manage')) with check(private.has_admin_permission('results.manage'));
+drop policy if exists player_stats_admin_manage on public.player_stats;
+create policy player_stats_admin_manage on public.player_stats for all to authenticated using(private.has_admin_permission('results.manage')) with check(private.has_admin_permission('results.manage'));
+drop policy if exists news_admin_write on public.news;
+create policy news_admin_write on public.news for all to authenticated using(private.has_admin_permission('community.manage')) with check(private.has_admin_permission('community.manage'));
+drop policy if exists community_interest_admin_read on public.community_interest;
+create policy community_interest_admin_read on public.community_interest for select to authenticated using(private.has_admin_permission('community.manage'));
+drop policy if exists profiles_admin_read on public.profiles;
+create policy profiles_admin_read on public.profiles for select to authenticated using(private.has_admin_permission('community.manage'));
+drop policy if exists platform_reports_own_read on public.platform_reports;
+create policy platform_reports_own_read on public.platform_reports for select to authenticated using(reporter_id=(select auth.uid()) or private.has_admin_permission('moderation.manage'));
+drop policy if exists admin_action_log_admin_read on public.admin_action_log;
+create policy admin_action_log_admin_read on public.admin_action_log for select to authenticated using(private.has_admin_permission('moderation.manage'));
