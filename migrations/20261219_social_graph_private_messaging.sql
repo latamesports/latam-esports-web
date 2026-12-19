@@ -89,3 +89,19 @@ end $$;
 revoke all on function public.guard_match_result() from public,anon,authenticated;
 drop trigger if exists trg_guard_match_result on public.match_results;
 create trigger trg_guard_match_result before insert or update on public.match_results for each row execute function public.guard_match_result();
+
+
+create or replace function public.notify_tournament_events() returns trigger language plpgsql security definer set search_path='' as $$
+declare v_title text;v_body text;
+begin
+ if tg_table_name='tournament_entries' and old.status is distinct from new.status and new.status in('approved','rejected') then
+  v_title:=case when new.status='approved' then 'Inscripción aprobada' else 'Inscripción rechazada' end;
+  v_body:=case when new.status='approved' then 'La inscripción de tu equipo fue aprobada.' else 'La inscripción de tu equipo fue rechazada.' end;
+  insert into public.notifications(user_id,type,title,body,href,entity_type,entity_id) values(new.submitted_by,'tournament_entry',v_title,v_body,'torneos.html','tournament_entry',new.id);
+ elsif tg_table_name='matches' then
+  insert into public.notifications(user_id,type,title,body,href,entity_type,entity_id) select distinct t.captain_id,'match_scheduled','Partido programado','Tu equipo tiene un enfrentamiento programado.','torneos.html','match',new.id from public.teams t where t.id in(new.team_a,new.team_b) and t.captain_id is not null;
+ end if;return new;
+end $$;
+revoke all on function public.notify_tournament_events() from public,anon,authenticated;
+drop trigger if exists trg_notify_tournament_entry on public.tournament_entries;create trigger trg_notify_tournament_entry after update of status on public.tournament_entries for each row execute function public.notify_tournament_events();
+drop trigger if exists trg_notify_match_scheduled on public.matches;create trigger trg_notify_match_scheduled after insert on public.matches for each row execute function public.notify_tournament_events();
