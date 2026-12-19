@@ -64,7 +64,7 @@ Este checklist se debe completar antes de fusionar la rama de profesionalizació
 
 ## 8. Requisitos externos antes de abrir al público
 - [x] Registrar los datos públicos autorizados: LATAM ESPORTS, latamesports5@gmail.com, Colombia; edad mínima de 16 años para cuentas y torneos.
-- [ ] Identificar a la persona natural o jurídica que asume legalmente el tratamiento de datos y confirmar su capacidad para actuar como responsable.
+- [x] Identificar al responsable declarado del tratamiento: Andrés Mauricio Rincón Cárdenas, persona natural (autorización expresa para publicación recibida).
 - [ ] Revisar jurídicamente política de privacidad, condiciones y reglamentos.
 - [x] Definir edad mínima anunciada de 16 años para cuentas y torneos.
 - [ ] Validar el procedimiento de autorización y consentimiento aplicable a participantes de 16 y 17 años.
