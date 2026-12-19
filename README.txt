@@ -9,7 +9,8 @@ ACTIVACIÓN OBLIGATORIA:
 4. Authentication > URL Configuration: Site URL https://latamesports.github.io y añadir el dominio como Redirect URL.
 5. Crear una cuenta propia en Perfil y copiar su UUID desde Authentication > Users.
 6. En SQL Editor ejecutar: INSERT INTO public.admin_users(user_id,role) VALUES('UUID_DE_TU_CUENTA','owner') ON CONFLICT (user_id) DO UPDATE SET role=EXCLUDED.role;
-7. Probar RLS con cuentas separadas de jugador y administrador antes de abrir al público.
+7. Para asignar personal, insertar/actualizar su UUID en `admin_users` con uno de estos roles: `owner`, `admin`, `moderator` o `tournament_operator`. No compartir UUID ni credenciales.
+8. Probar RLS con cuentas separadas de jugador, capitán, moderador, operador de torneo y administrador antes de abrir al público.
 
 La clave publishable es pública por diseño; nunca publicar service_role/secret keys. El sitio no modifica la app móvil. La política de privacidad es un borrador que debe completarse con los datos legales del responsable y revisarse antes de uso real.
 
