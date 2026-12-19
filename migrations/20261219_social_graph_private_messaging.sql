@@ -174,7 +174,7 @@ alter table public.admin_role_permissions enable row level security;
 revoke all on public.admin_role_permissions from public,anon,authenticated;
 insert into public.admin_role_permissions(role,permission) values
  ('owner','*'),('admin','*'),
- ('moderator','moderation.manage'),('moderator','community.manage'),
+ ('moderator','moderation.manage'),
  ('tournament_operator','tournaments.manage'),('tournament_operator','results.manage')
 on conflict do nothing;
 create or replace function private.has_admin_permission(p_permission text) returns boolean
