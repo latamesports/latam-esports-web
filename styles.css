@@ -191,3 +191,54 @@
 @media(max-width:600px){.team-banner{height:94px}.team-card-head{padding:0 13px;gap:10px}.team-logo{width:56px;height:56px}.team-public-card>p,.team-meta,.team-socials{margin-left:13px;margin-right:13px}}
 
 .team-banner{position:relative;overflow:hidden}.team-banner img{display:block;width:100%;height:100%;object-fit:cover;opacity:.82}
+
+
+/* Rediseño compacto de la sección Equipos */
+body[data-page="equipos"] .section-head{margin-bottom:22px}
+body[data-page="equipos"] .section-head h1{font-size:clamp(28px,5vw,42px);margin-bottom:8px}
+body[data-page="equipos"] main .wrap>h2{font-size:18px;margin:22px 0 12px}
+body[data-page="equipos"] #teams.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:14px}
+body[data-page="equipos"] .team-public-card{border-radius:16px;box-shadow:0 10px 28px #0002}
+body[data-page="equipos"] .team-banner{height:76px}
+body[data-page="equipos"] .team-card-head{margin-top:-22px;padding:0 14px;gap:11px}
+body[data-page="equipos"] .team-logo{width:54px;height:54px;border-radius:14px}
+body[data-page="equipos"] .team-card-head h3{font-size:17px;line-height:1.2}
+body[data-page="equipos"] .team-card-head .tag{font-size:10px;padding:3px 7px}
+body[data-page="equipos"] .team-public-card>p{margin:10px 14px 0;font-size:13px;line-height:1.45}
+body[data-page="equipos"] .team-public-card>p:not(.team-slogan){display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+body[data-page="equipos"] .team-meta{margin:10px 14px 0;font-size:12px}
+body[data-page="equipos"] .team-socials{margin:0 14px;padding:10px 0 13px;font-size:12px}
+body[data-page="equipos"] #createTeam,body[data-page="equipos"] #myTeams{max-width:760px;margin:0 auto 18px}
+body[data-page="equipos"] .team-editor{padding:18px;margin:12px 0;border-radius:16px}
+body[data-page="equipos"] .team-editor h2{font-size:19px;margin:0 0 10px}
+body[data-page="equipos"] .team-editor>label{margin:9px 0}
+body[data-page="equipos"] .team-form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+body[data-page="equipos"] .team-form-row label{min-width:0}
+.team-extra{margin:14px 0;padding:0 13px;border:1px solid #294766;border-radius:12px;background:#0a192c}
+.team-extra summary{cursor:pointer;list-style:none;padding:13px 0;font-weight:800;color:#dff5ff}
+.team-extra summary::-webkit-details-marker{display:none}
+.team-extra summary:after{content:"＋";float:right;color:#54dfff;font-size:18px}
+.team-extra[open] summary:after{content:"−"}
+.team-extra summary span{display:block;margin-top:3px;color:var(--muted,#9bb0c7);font-size:11px;font-weight:500}
+.team-extra-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 0 14px}
+.team-extra-grid>label{min-width:0;margin:0!important}
+.team-extra-grid>label:nth-child(2){grid-column:1/-1}
+.team-extra-grid textarea{width:100%;resize:vertical}
+.team-extra-grid input{width:100%;min-width:0}
+.team-extra-grid input[type=color]{height:42px}
+.team-extra-grid .team-checkbox{display:flex!important;align-items:center;gap:8px}
+.team-extra-grid .team-checkbox input{width:auto}
+body[data-page="equipos"] .team-status-card{padding:16px;margin:10px 0}
+body[data-page="equipos"] .team-status-card h2{font-size:20px;margin:7px 0}
+body[data-page="equipos"] .team-status-note,body[data-page="equipos"] .team-action-note{font-size:12px;color:var(--muted,#9bb0c7);margin:8px 0}
+body[data-page="equipos"] #disbandTeam,body[data-page="equipos"] #leaveTeam{width:auto;padding:10px 15px;font-size:13px}
+body[data-page="equipos"] #myTeams .invitation-card,body[data-page="equipos"] #myTeams>.card{padding:14px;margin:10px 0}
+body[data-page="equipos"] #invitePlayer{padding:12px 0}
+body[data-page="equipos"] #invitePlayer label{display:block;margin:10px 0}
+body[data-page="equipos"] #invitePlayer select{width:100%}
+body[data-page="equipos"] #myTeams>.team-extra{margin:12px 0}
+@media(max-width:560px){
+ body[data-page="equipos"] .team-form-row,.team-extra-grid{grid-template-columns:1fr}
+ .team-extra-grid>label:nth-child(2){grid-column:auto}
+ body[data-page="equipos"] #teams.cards{grid-template-columns:1fr}
+}
