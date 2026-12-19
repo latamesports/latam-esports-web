@@ -1,6 +1,6 @@
 LATAM ESPORTS — plataforma web
 
-Páginas: Inicio, LE, Torneos, Jugadores, Equipos, Rankings, Noticias, Comunidad, Nosotros, Contacto, Perfil, Centro de mando y Privacidad.
+Páginas: Inicio, LE, Torneos, Jugadores, Equipos, Rankings, Noticias, Comunidad, Nosotros, Contacto, Perfil, Centro de mando, Amigos, Reglamento y Privacidad.
 
 ACTIVACIÓN OBLIGATORIA:
 1. Supabase > SQL Editor > ejecutar completo supabase-schema.sql.
@@ -10,3 +10,6 @@ ACTIVACIÓN OBLIGATORIA:
 5. Probar RLS con cuentas separadas de jugador y administrador antes de abrir al público.
 
 La clave publishable es pública por diseño; nunca publicar service_role/secret keys. El sitio no modifica la app móvil. La política de privacidad es un borrador que debe completarse con los datos legales del responsable y revisarse antes de uso real.
+
+
+Lanzamiento integral en preparación: la rama release/profesionalizacion-integral contiene cambios no publicados. Antes del lanzamiento deben aplicarse y probarse las migraciones pendientes en Supabase, ejecutar pruebas por rol y verificar el despliegue de GitHub Pages.
