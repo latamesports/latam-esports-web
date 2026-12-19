@@ -148,3 +148,13 @@
 .directory-player h3{margin:10px 0 3px}
 .directory-player .directory-tag{font-size:12px;color:#56dfff;margin:0 0 7px}
 @media(max-width:560px){.profile-identity{gap:12px}.profile-avatar{width:88px;height:88px}.profile-identity h2{margin-top:30px}.profile-visibility{grid-template-columns:1fr}}
+
+/* Equipo único, invitaciones y vista previa dinámica del perfil */
+.team-status-card,.invitation-card{border-color:rgba(45,190,255,.34);background:linear-gradient(145deg,rgba(12,31,55,.96),rgba(7,17,32,.96))}
+.invitation-actions{display:flex;gap:.65rem;flex-wrap:wrap;margin-top:1rem}
+.invitation-card .btn{min-width:112px}
+.profile-preview-bio{max-width:620px;color:var(--muted,#aabbd0);line-height:1.55;overflow-wrap:anywhere}
+.profile-identity{transition:transform .2s ease}
+.profile-identity:hover{transform:translateY(-2px)}
+.profile-form-section select[name="play_style"]{min-height:46px}
+@media(prefers-reduced-motion:reduce){.profile-identity{transition:none}}
