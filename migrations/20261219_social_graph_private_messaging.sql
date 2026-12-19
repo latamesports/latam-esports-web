@@ -335,3 +335,29 @@ create policy player_stats_public_opt_in_read on public.player_stats for select 
 drop policy if exists profiles_admin_read on public.profiles;
 drop policy if exists "Users can view own profile" on public.profiles;
 create policy "Users can view own profile" on public.profiles for select to authenticated using(id=(select auth.uid()) or private.has_admin_permission('profiles.view'));
+
+
+-- Split anonymous public reads from authenticated staff checks (private schema is not exposed to anon).
+drop policy if exists teams_public_or_member_read on public.teams;
+drop policy if exists teams_public_read on public.teams;
+drop policy if exists teams_authenticated_read on public.teams;
+create policy teams_public_read on public.teams for select to anon using(is_public is true);
+create policy teams_authenticated_read on public.teams for select to authenticated using(is_public is true or captain_id=(select auth.uid()) or created_by=(select auth.uid()) or private.has_admin_permission('teams.manage'));
+
+drop policy if exists tournaments_public_read on public.tournaments;
+drop policy if exists tournaments_public_anon_read on public.tournaments;
+drop policy if exists tournaments_authenticated_read on public.tournaments;
+create policy tournaments_public_anon_read on public.tournaments for select to anon using(status<>'draft');
+create policy tournaments_authenticated_read on public.tournaments for select to authenticated using(status<>'draft' or private.has_admin_permission('tournaments.manage'));
+
+drop policy if exists news_public_published_read on public.news;
+drop policy if exists news_public_anon_read on public.news;
+drop policy if exists news_authenticated_read on public.news;
+create policy news_public_anon_read on public.news for select to anon using(published is true);
+create policy news_authenticated_read on public.news for select to authenticated using(published is true or private.has_admin_permission('community.manage'));
+
+drop policy if exists player_stats_public_opt_in_read on public.player_stats;
+drop policy if exists player_stats_public_anon_read on public.player_stats;
+drop policy if exists player_stats_authenticated_read on public.player_stats;
+create policy player_stats_public_anon_read on public.player_stats for select to anon using(exists(select 1 from public.player_directory_public d where d.id=player_stats.user_id and d.stats_public is true));
+create policy player_stats_authenticated_read on public.player_stats for select to authenticated using(private.has_admin_permission('results.manage') or exists(select 1 from public.player_directory_public d where d.id=player_stats.user_id and d.stats_public is true));
