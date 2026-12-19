@@ -24,6 +24,7 @@ Este documento define la evolución de la plataforma existente. No se deben dupl
 - Registrar acciones administrativas relevantes.
 - Probar flujos con cuenta visitante, jugador, capitán y administrador.
 - Mantener migraciones SQL versionadas y reproducibles.
+- Endurecimiento aplicado en producción: revocar ejecución RPC pública/autenticada de seis funciones que solo deben ejecutarse como triggers.
 
 ## Etapa 1 — Experiencia de jugador (interfaz y migración preparadas; pruebas reales pendientes)
 - Solicitudes de amistad con aceptar, rechazar, cancelar, eliminar amistad y bloquear jugadores (implementación preparada; pruebas pendientes).
@@ -77,6 +78,10 @@ Una función solo se considera lista cuando tiene interfaz, lógica real, permis
 - Permisos por rol: owner, admin, moderator y tournament_operator; el rol admin existente conserva permisos completos. No se modificaron las asignaciones actuales de admin_users.
 - Competición: cupos y estado de inscripción verificados en PostgreSQL, validación de equipos participantes, validación de marcadores, historial de resultados y notificaciones de eventos.
 - Migración social/administrativa ejecutada en una transacción de prueba con ROLLBACK: sintaxis y creación de objetos validada sin modificar la base de datos de producción.
+
+## Seguridad observada en producción
+- Los seis avisos de funciones trigger `SECURITY DEFINER` ejecutables por `anon`/`authenticated` desaparecieron después de aplicar `revoke_trigger_rpc_execution`.
+- El único aviso de seguridad restante detectado por Supabase es la protección de contraseñas filtradas desactivada en Auth; requiere activación desde el panel.
 
 ## Bloqueos previos al lanzamiento
 - Aplicar la migración final a Supabase en una ventana coordinada con la publicación.
