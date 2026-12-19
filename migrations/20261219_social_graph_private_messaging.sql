@@ -249,3 +249,36 @@ end $$;
 revoke all on function public.guard_community_message_rate() from public,anon,authenticated;
 drop trigger if exists trg_community_message_rate on public.community_messages;
 create trigger trg_community_message_rate before insert on public.community_messages for each row execute function public.guard_community_message_rate();
+
+
+-- Cover existing foreign keys used in joins, cascades and moderation lookups.
+create index if not exists community_messages_user_id_idx on public.community_messages(user_id);
+create index if not exists match_results_validated_by_idx on public.match_results(validated_by);
+create index if not exists match_results_winner_team_id_idx on public.match_results(winner_team_id);
+create index if not exists matches_team_a_idx on public.matches(team_a);
+create index if not exists matches_team_b_idx on public.matches(team_b);
+create index if not exists matches_tournament_id_idx on public.matches(tournament_id);
+create index if not exists news_created_by_idx on public.news(created_by);
+create index if not exists notifications_actor_id_idx on public.notifications(actor_id);
+create index if not exists teams_captain_id_idx on public.teams(captain_id);
+create index if not exists teams_created_by_idx on public.teams(created_by);
+create index if not exists tournament_entries_submitted_by_idx on public.tournament_entries(submitted_by);
+create index if not exists tournament_entries_team_id_idx on public.tournament_entries(team_id);
+create index if not exists tournament_registrations_team_id_idx on public.tournament_registrations(team_id);
+create index if not exists tournaments_created_by_idx on public.tournaments(created_by);
+-- Cache auth.uid() once per statement in policies instead of recalculating it per row.
+do $$
+declare p record;u text;c text;s text;
+begin
+ for p in select schemaname,tablename,policyname,qual,with_check from pg_policies where schemaname='public' loop
+  u:=p.qual;c:=p.with_check;
+  if u is not null and position('(select auth.uid())' in u)=0 then u:=replace(u,'auth.uid()','(select auth.uid())');end if;
+  if c is not null and position('(select auth.uid())' in c)=0 then c:=replace(c,'auth.uid()','(select auth.uid())');end if;
+  if u is distinct from p.qual or c is distinct from p.with_check then
+   s:=format('alter policy %I on %I.%I',p.policyname,p.schemaname,p.tablename);
+   if u is not null then s:=s||' using ('||u||')';end if;
+   if c is not null then s:=s||' with check ('||c||')';end if;
+   execute s;
+  end if;
+ end loop;
+end $$;
