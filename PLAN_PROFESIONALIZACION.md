@@ -26,10 +26,10 @@ Este documento define la evolución de la plataforma existente. No se deben dupl
 - Mantener migraciones SQL versionadas y reproducibles.
 
 ## Etapa 1 — Experiencia de jugador
-- Solicitudes de amistad con aceptar, rechazar y cancelar.
-- Mensajes privados únicamente entre usuarios autorizados, con controles de bloqueo y lectura.
+- Solicitudes de amistad con aceptar, rechazar, cancelar, eliminar amistad y bloquear jugadores (implementación preparada; pruebas pendientes).
+- Mensajes privados entre amistades aceptadas, con bloqueo y políticas de lectura (implementación preparada; pruebas pendientes).
 - Centro de notificaciones con eventos de equipo, amistades, mensajes y torneos.
-- Reportar jugadores, mensajes y conductas; bandeja de moderación.
+- Reportar jugadores y conductas; bandeja administrativa con registro de decisiones (implementación preparada; pruebas pendientes).
 - Logros verificables y perfil competitivo con historial.
 - Preferencias de privacidad y controles de cuenta claros.
 
