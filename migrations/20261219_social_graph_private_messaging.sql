@@ -272,8 +272,8 @@ declare p record;u text;c text;s text;
 begin
  for p in select schemaname,tablename,policyname,qual,with_check from pg_policies where schemaname='public' loop
   u:=p.qual;c:=p.with_check;
-  if u is not null and position('(select auth.uid())' in u)=0 then u:=replace(u,'auth.uid()','(select auth.uid())');end if;
-  if c is not null and position('(select auth.uid())' in c)=0 then c:=replace(c,'auth.uid()','(select auth.uid())');end if;
+  if u is not null and position('select auth.uid()' in lower(u))=0 then u:=replace(u,'auth.uid()','(select auth.uid())');end if;
+  if c is not null and position('select auth.uid()' in lower(c))=0 then c:=replace(c,'auth.uid()','(select auth.uid())');end if;
   if u is distinct from p.qual or c is distinct from p.with_check then
    s:=format('alter policy %I on %I.%I',p.policyname,p.schemaname,p.tablename);
    if u is not null then s:=s||' using ('||u||')';end if;
