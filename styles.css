@@ -274,3 +274,11 @@ body[data-page="nuestro-equipo"] .rising-terms ul{padding-left:22px;color:#dce8f
 
 /* Contratos privados y registro de aceptaciones */
 .contract-admin{margin:28px 0;padding:clamp(18px,3vw,28px)}.contract-admin>p,.contract-card p{color:var(--muted);line-height:1.6}.contract-list{display:grid;gap:16px;max-width:920px;margin:auto}.contract-card{padding:clamp(16px,3vw,26px);margin:14px 0;overflow-wrap:anywhere}.contract-card h2,.contract-card h3{margin:10px 0}.contract-card pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.75;color:#d7e5f4;background:#071426;border:1px solid #243d59;border-radius:12px;padding:16px;margin:16px 0}.contract-card details{margin:12px 0}.contract-card summary{cursor:pointer;color:var(--cyan);font-weight:800}.contract-response{display:grid;gap:12px;margin-top:18px}.contract-response label{display:grid;gap:7px}.contract-response input{width:100%}.contract-response .btn{width:auto;justify-self:start}.contract-card .tag{display:inline-block;text-transform:uppercase}
+
+
+/* Menú abierto: bloquea la interacción táctil con el contenido de fondo */
+.menu-backdrop{position:fixed;inset:0;z-index:99;width:100%;height:100%;padding:0;border:0;border-radius:0;background:rgba(2,8,20,.58);touch-action: manipulation;cursor:default}
+.menu-backdrop[hidden]{display:none!important}
+.site-header{z-index:100}
+body.menu-open{overflow:hidden;overscroll-behavior:none}
+.main-nav{z-index:101}
