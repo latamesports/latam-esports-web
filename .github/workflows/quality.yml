@@ -33,7 +33,7 @@ jobs:
           for (const file of files) {
             const html = fs.readFileSync(file, 'utf8');
             const page = html.match(/data-page="([^"]+)"/)?.[1];
-            if (page && !js.includes(page + ':')) errors.push(file + ': missing route ' + page);
+            if (page && !js.includes(page + ':') && !js.includes("'" + page + "':")) errors.push(file + ': missing route ' + page);
             for (const match of html.matchAll(/href="([^"]+\.html(?:[?#][^"]*)?)"/g)) {
               const target = match[1].split(/[?#]/)[0];
               if (!target.startsWith('http') && !fs.existsSync(target)) errors.push(file + ': missing local page ' + target);
