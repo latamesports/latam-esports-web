@@ -94,11 +94,11 @@ async function loadTournaments(){
    const team=item.team,isCaptain=team.captain_id===session.user.id||team.created_by===session.user.id;
    const {data:own}=await db.from('tournament_roster_confirmations').select('game_player_id,eligibility_confirmed,rules_accepted').eq('tournament_id',t.id).eq('team_id',team.id).eq('user_id',session.user.id).maybeSingle();
    const block=document.createElement('div');block.className='card roster-confirm-card';
-   block.innerHTML='<h3>'+e(team.name)+'</h3><form class="formbox roster-confirm-form"><label>Tu ID de jugador en Blood Strike<input name="game_player_id" minlength="3" maxlength="40" required value="'+e(own?.game_player_id||'')+'" placeholder="Escribe tu ID exacto"></label><label class="legal-consent"><input type="checkbox" name="eligibility_confirmed" required '+(own?.eligibility_confirmed?'checked':'')+'> Confirmo que tengo al menos 16 años y que, si tengo 16 o 17, cuento con la autorización de mi representante legal.</label><label class="legal-consent"><input type="checkbox" name="rules_accepted" required '+(own?.rules_accepted?'checked':'')+'> He leído y acepto el <a href="reglamento.html" target="_blank" rel="noopener">Reglamento de Blood Strike Community Cup #001</a>.</label><button class="btn" type="submit">'+(own?'Actualizar mi confirmación':'Confirmar mi participación')+'</button><p class="small-note">Tu ID y confirmación solo serán visibles para ti, el capitán de tu equipo y la organización autorizada.</p></form>';
+   block.innerHTML='<h3>'+e(team.name)+'</h3><form class="formbox roster-confirm-form"><label>Tu ID de jugador en Blood Strike<input name="game_player_id" minlength="3" maxlength="40" required value="'+e(own?.game_player_id||'')+'" placeholder="Escribe tu ID exacto"></label><label>Tu posición en la plantilla<select name="roster_role" required><option value="starter" '+(own?.roster_role!=="substitute"?"selected":"")+'>Titular</option><option value="substitute" '+(own?.roster_role==="substitute"?"selected":"")+'>Suplente</option></select></label><label class="legal-consent"><input type="checkbox" name="eligibility_confirmed" required '+(own?.eligibility_confirmed?'checked':'')+'> Confirmo que tengo al menos 16 años y que, si tengo 16 o 17, cuento con la autorización de mi representante legal.</label><label class="legal-consent"><input type="checkbox" name="rules_accepted" required '+(own?.rules_accepted?'checked':'')+'> He leído y acepto el <a href="reglamento.html" target="_blank" rel="noopener">Reglamento de Blood Strike Community Cup #001</a>.</label><button class="btn" type="submit">'+(own?'Actualizar mi confirmación':'Confirmar mi participación')+'</button><p class="small-note">Tu ID y confirmación solo serán visibles para ti, el capitán de tu equipo y la organización autorizada.</p></form>';
    const form=block.querySelector('form');
    form.onsubmit=async ev=>{
     ev.preventDefault();const button=form.querySelector('button');button.disabled=true;
-    const payload={tournament_id:t.id,team_id:team.id,user_id:session.user.id,game_player_id:form.game_player_id.value.trim(),eligibility_confirmed:form.eligibility_confirmed.checked,rules_accepted:form.rules_accepted.checked,confirmed_at:new Date().toISOString()};
+    const payload={tournament_id:t.id,team_id:team.id,user_id:session.user.id,game_player_id:form.game_player_id.value.trim(),roster_role:form.roster_role.value,eligibility_confirmed:form.eligibility_confirmed.checked,rules_accepted:form.rules_accepted.checked,confirmed_at:new Date().toISOString()};
     const {error}=await db.from('tournament_roster_confirmations').upsert(payload,{onConflict:'tournament_id,user_id'});
     button.disabled=false;
     if(error){say(error.message);return}
@@ -107,14 +107,15 @@ async function loadTournaments(){
    host.append(block);
    if(isCaptain){
     const [roster,active,entry]=await Promise.all([
-     db.from('tournament_roster_confirmations').select('user_id,game_player_id,eligibility_confirmed,rules_accepted').eq('tournament_id',t.id).eq('team_id',team.id),
+     db.from('tournament_roster_confirmations').select('user_id,game_player_id,roster_role,eligibility_confirmed,rules_accepted').eq('tournament_id',t.id).eq('team_id',team.id),
      db.from('team_members').select('user_id').eq('team_id',team.id).eq('status','active'),
      db.from('tournament_entries').select('id,status').eq('tournament_id',t.id).eq('team_id',team.id).maybeSingle()
     ]);
-    const valid=(roster.data||[]).filter(x=>x.eligibility_confirmed&&x.rules_accepted&&String(x.game_player_id||'').trim().length>=3).length;
+    const validRows=(roster.data||[]).filter(x=>x.eligibility_confirmed&&x.rules_accepted&&String(x.game_player_id||'').trim().length>=3);
+    const valid=validRows.length,starters=validRows.filter(x=>x.roster_role==='starter').length,substitutes=validRows.filter(x=>x.roster_role==='substitute').length;
     const activeCount=(active.data||[]).length;
     const progress=document.createElement('div');progress.className='roster-captain-progress';
-    progress.innerHTML='<p><strong>Control del capitán:</strong> '+valid+'/5 confirmaciones completas · '+activeCount+'/5 integrantes activos.</p>'+(entry.data?'<p>Solicitud enviada · Estado: '+e(entry.data.status)+'</p>':'<button class="btn roster-submit" type="button" '+(valid!==5||activeCount!==5?'disabled':'')+'>Enviar inscripción del equipo</button>')+'<p class="small-note">Se requieren exactamente 5 integrantes activos y las 5 confirmaciones individuales antes de enviar.</p>';
+    progress.innerHTML='<p><strong>Control del capitán:</strong> '+valid+'/5 confirmaciones completas · '+starters+'/4 titulares · '+substitutes+'/1 suplente · '+activeCount+'/5 integrantes activos.</p>'+(entry.data?'<p>Solicitud enviada · Estado: '+e(entry.data.status)+'</p>':'<button class="btn roster-submit" type="button" '+(valid!==5||starters!==4||substitutes!==1||activeCount!==5?'disabled':'')+'>Enviar inscripción del equipo</button>')+'<p class="small-note">Se requieren exactamente 5 integrantes activos y las 5 confirmaciones individuales antes de enviar.</p>';
     host.append(progress);
     progress.querySelector('.roster-submit')?.addEventListener('click',async()=>{
      const button=progress.querySelector('button');button.disabled=true;
